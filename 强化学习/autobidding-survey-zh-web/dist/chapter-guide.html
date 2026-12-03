@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自动出价综述｜逐章白话导读</title>
+  <style>
+    :root {
+      --paper: #f6f1e8;
+      --surface: #fffdf8;
+      --ink: #1f2925;
+      --muted: #67736d;
+      --line: #d9ded8;
+      --green: #285f4a;
+      --green-soft: #e5eee8;
+      --gold: #a56b27;
+      --gold-soft: #f4e8d5;
+      --shadow: 0 18px 50px rgba(38, 50, 44, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 9% 8%, rgba(165, 107, 39, .08), transparent 28rem),
+        var(--paper);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .hero { padding: 72px 0 38px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { max-width: 850px; margin: 0; font-family: ui-serif, Georgia, "Songti SC", serif; font-size: clamp(36px, 6vw, 68px); line-height: 1.08; letter-spacing: -.035em; }
+    .lead { max-width: 790px; margin: 22px 0 0; color: var(--muted); font-size: 18px; }
+    .thesis { margin-top: 28px; padding: 18px 22px; border-left: 4px solid var(--green); background: var(--green-soft); font-weight: 650; }
+
+    .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 46px; }
+    .track { padding: 18px; border-top: 1px solid var(--line); }
+    .track small { color: var(--gold); font-weight: 800; }
+    .track strong { display: block; margin: 4px 0; font-family: ui-serif, Georgia, "Songti SC", serif; font-size: 21px; }
+    .track span { color: var(--muted); font-size: 14px; }
+
+    .guide { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 70px; }
+    .sidebar { position: sticky; top: 20px; }
+    .sidebar-label { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .chapter-nav { display: grid; gap: 7px; }
+    .chapter-nav button {
+      width: 100%; padding: 11px 13px; border: 1px solid transparent; border-radius: 10px; color: var(--muted); background: transparent; text-align: left; cursor: pointer; transition: .18s ease;
+    }
+    .chapter-nav button:hover { background: rgba(255,255,255,.55); color: var(--ink); }
+    .chapter-nav button.active { color: var(--surface); background: var(--green); }
+    .chapter-nav b { display: inline-block; width: 24px; }
+    .source-link { display: inline-block; margin-top: 18px; color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    .chapter-panel { min-height: 690px; padding: clamp(24px, 5vw, 52px); border: 1px solid rgba(40,95,74,.16); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag { padding: 4px 10px; border-radius: 999px; color: var(--green); background: var(--green-soft); font-size: 12px; font-weight: 750; }
+    .chapter-panel h2 { margin: 0; font-family: ui-serif, Georgia, "Songti SC", serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.16; }
+    .question { margin: 12px 0 30px; color: var(--muted); font-size: 17px; font-weight: 650; }
+    .block { margin-top: 28px; }
+    .block h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .block p { margin: 0; }
+    .analogy { padding: 17px 19px; border-radius: 12px; background: var(--gold-soft); }
+    .analogy h3 { color: var(--gold); }
+    .points { margin: 0; padding: 0; list-style: none; counter-reset: item; }
+    .points li { position: relative; padding: 10px 0 10px 38px; border-bottom: 1px solid var(--line); }
+    .points li:last-child { border-bottom: 0; }
+    .points li::before { counter-increment: item; content: counter(item); position: absolute; left: 0; top: 10px; width: 24px; height: 24px; border-radius: 50%; color: var(--green); background: var(--green-soft); text-align: center; line-height: 24px; font-size: 12px; font-weight: 800; }
+    .takeaway { padding: 18px 20px; border-left: 4px solid var(--green); background: var(--green-soft); font-weight: 750; }
+    .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .pager button { padding: 8px 12px; border: 0; border-radius: 8px; color: var(--green); background: transparent; cursor: pointer; font-weight: 750; }
+    .pager button:disabled { color: #a9b0ac; cursor: default; }
+    .progress { color: var(--muted); font-size: 13px; }
+
+    .glossary { padding: 0 0 80px; }
+    .glossary h2 { font-family: ui-serif, Georgia, "Songti SC", serif; font-size: 32px; }
+    .terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; }
+    .term { padding: 17px 0; border-top: 1px solid var(--line); }
+    .term strong { display: block; margin-bottom: 3px; }
+    .term span { color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 24px, 680px); }
+      .hero { padding-top: 44px; }
+      .tracks { grid-template-columns: 1fr; }
+      .guide { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .chapter-nav { display: flex; overflow-x: auto; padding-bottom: 5px; }
+      .chapter-nav button { width: auto; min-width: max-content; }
+      .chapter-nav button span { display: none; }
+      .terms { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero shell">
+    <p class="eyebrow">Auto-bidding & Auctions · 白话导读</p>
+    <h1>这篇自动出价综述，每一章到底在讲什么？</h1>
+    <p class="lead">跳过公式的第一遍阅读：先建立整篇论文的地图，再决定哪些章节值得深入。</p>
+    <div class="thesis">全文其实只追问三件事：自动出价器怎么做决定，许多自动出价器互相竞争会怎样，平台应该设计什么拍卖规则。</div>
+    <section class="tracks" aria-label="论文三条主线">
+      <div class="track"><small>第 2–3 章</small><strong>竞价者怎么做</strong><span>定义目标与约束，再设计单个机器人的决策算法。</span></div>
+      <div class="track"><small>第 4 章</small><strong>市场会怎样</strong><span>研究均衡、效率损失，以及算法长期互动的结果。</span></div>
+      <div class="track"><small>第 5–6 章</small><strong>平台怎么设计</strong><span>选择规则，并加入广告主、多渠道和平台竞争。</span></div>
+    </section>
+  </header>
+
+  <main class="shell">
+    <section class="guide">
+      <aside class="sidebar">
+        <p class="sidebar-label">章节路线</p>
+        <nav class="chapter-nav" id="chapterNav" aria-label="选择章节"></nav>
+        <a class="source-link" href="./index.html">阅读完整中文译文 →</a>
+      </aside>
+      <article class="chapter-panel" id="chapterPanel" aria-live="polite"></article>
+    </section>
+
+    <section class="glossary">
+      <p class="eyebrow">Quick glossary</p>
+      <h2>五个容易卡住的词</h2>
+      <div class="terms">
+        <div class="term"><strong>真实拍卖</strong><span>不是道德意义上的“诚实”，而是如实报告价值本身就是最优策略。</span></div>
+        <div class="term"><strong>RoS</strong><span>投入产出约束：获得的价值至少要达到花费的某个倍数。</span></div>
+        <div class="term"><strong>对偶变量</strong><span>可以理解为约束的“紧张指数”；越紧，算法越需要收缩出价。</span></div>
+        <div class="term"><strong>无政府价格（PoA）</strong><span>各自为战造成的最坏效率损失，用最优结果与最坏均衡之比衡量。</span></div>
+        <div class="term"><strong>流动福利</strong><span>考虑预算以后真正能够兑现的社会价值，避免把付不起的价值也算进去。</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const chapters = [
+      {
+        title: "引言", role: "为什么要研究", terms: ["自动出价", "预算", "RoS"],
+        question: "广告主不再逐次手动出价以后，广告市场发生了什么根本变化？",
+        summary: "过去可以把广告竞价理解为：广告主给每次展示报一个价。现在更常见的是，广告主只告诉平台总预算、目标获客成本或投入产出要求，自动出价系统再替他参加成千上万次拍卖。于是研究重点从“某一场拍卖怎么出价”，变成了“算法怎样把一个长期目标拆成每一场拍卖的动作”。",
+        analogy: "像把开车交给自动驾驶：人只设目的地、时间和油量限制，系统负责每个路口怎么走。",
+        points: ["自动出价把高层商业目标翻译成逐次拍卖的出价。", "论文把问题分成三层：单个机器人怎么出价、多个机器人相互竞争会怎样、平台该设计什么拍卖。", "预算和投入产出比（RoS）是贯穿全文的两类核心约束。"],
+        takeaway: "自动出价不是简单的“帮人点按钮”，而是重新定义了广告市场里的参与者和规则。"
+      },
+      {
+        title: "预备知识", role: "先把规则说清", terms: ["效用", "价值最大化", "流动福利"],
+        question: "怎样用一套统一的数学语言描述广告主、拍卖、目标和约束？",
+        summary: "这一章像说明书。它定义广告主对每次展示的价值、提交的出价、平台分配的广告位和最终收费；也区分单广告位与多广告位、效用最大化与价值最大化、预算限制与RoS限制。后文所有结论都建立在这些定义上。",
+        analogy: "像正式比赛前先统一场地尺寸、计分方法和犯规规则，否则后面的战术没有共同语言。",
+        points: ["广告主未必追求“价值减花费”，也可能优先追求总转化价值，只要预算和效率达标。", "多广告位中，不同位置带来的曝光和价值会逐级衰减。", "平台关注收入，也关注整体配置效率；预算存在时常用“流动福利”衡量可实现的价值。", "论文同时使用确定的一组拍卖模型和从分布中反复抽样的贝叶斯模型。"],
+        takeaway: "读懂后文只需抓住一句：广告主想在预算或效率底线内拿到尽可能多的价值。"
+      },
+      {
+        title: "出价算法", role: "单个机器人怎么做", terms: ["对偶变量", "节奏控制", "第一价格拍卖"],
+        question: "面对大量连续拍卖，一个自动出价系统怎样决定每次报多少钱？",
+        summary: "这是“控制算法”章节。在真实拍卖中，最优策略常能简化为：给每次转化价值乘上一个统一或少量的倍率。这个倍率由预算、RoS等约束的紧张程度决定；在线系统再根据花钱过快或过慢不断调节。第一价格拍卖更难，因为报高会多付钱、报低又可能输，系统通常还要学习竞争环境。",
+        analogy: "像恒温器：目标温度不变，但它会根据当前偏差不断调节功率。预算花太快就收紧，花太慢就放宽。",
+        points: ["线性规划和对偶变量把复杂约束压缩成可调节的“节奏倍率”。", "不知道未来流量时，算法需要边竞价边学习，并保证预算不会失控。", "随机到来的流量通常更容易处理；突发或对抗性的流量需要更稳健的算法。", "真实拍卖往往可用较简单的均匀倍率；第一价格拍卖可能需要随场景变化的非均匀出价函数。"],
+        takeaway: "真实拍卖主要是学会调“倍率旋钮”；第一价格拍卖还要学会判断对手和市场价格。"
+      },
+      {
+        title: "均衡与无政府价格", role: "多个机器人碰在一起", terms: ["纳什均衡", "PoA", "学习动态"],
+        question: "当所有广告主都使用自动出价时，市场会稳定吗？整体效率会损失多少？",
+        summary: "单个算法看起来聪明，不代表它们放在一起就会得到最好的市场结果。这一章研究大家相互影响后可能形成的均衡，以及这种分散竞争相对集中最优方案会损失多少效率。论文总结了多种均衡概念、存在性和计算难度，也讨论算法反复调整时可能收敛、循环或出现多个稳定状态。",
+        analogy: "像全城司机都开导航：每个人都选择自己的最快路线，最后却可能把同一条路堵住。",
+        points: ["均衡表示任何一个参与者单独改变策略都难以变得更好，但均衡不等于全局最优。", "均衡即使存在，也可能在计算上很难找到；实际更新过程也未必能到达它。", "无政府价格（PoA）衡量最坏均衡相对社会最优损失了多少。", "在若干典型模型中，第二价格、VCG或第一价格机制仍能保持常数倍的效率保证。", "随机化、保留价和预测建议有时能进一步改善福利，但预算会让分析更加复杂。"],
+        takeaway: "机器人竞争可能不稳定、也不完美，但不少拍卖机制仍能保证市场不会差得离谱。"
+      },
+      {
+        title: "拍卖设计", role: "平台该怎么定规则", terms: ["机制设计", "激励相容", "保留价"],
+        question: "既然参与者是带约束的自动出价器，平台应该用什么规则分配广告和收费？",
+        summary: "这一章把视角切到平台。平台不只是在既定规则下收钱，还可以选择规则本身：第一价格还是第二价格、是否设置保留价、是否给某些出价加成、如何处理预算和RoS等。最优机制高度依赖平台掌握哪些信息，以及广告主究竟追求利润、转化价值还是混合目标。",
+        analogy: "前几章研究运动员怎么比赛，这一章研究联盟怎样修改规则，才能让比赛更有效率、也更有收入。",
+        points: ["贝叶斯机制设计利用价值分布，寻找期望收入或福利最优的规则。", "某些关键信息公开时，平台有机会实现第一最优；信息私有时通常需要在激励和效率之间权衡。", "两部收费、渐进式分配和目标截断等专门机制用来适配预算或RoS约束。", "机器学习预测可以转化为保留价或出价加成，但建议不准确时需要控制最坏损失。", "不同拍卖之间可能相互依赖，因此逐场最优不一定等于全局最优。"],
+        takeaway: "不存在脱离场景的万能拍卖；最优规则取决于信息结构、广告主目标和拍卖之间的关联。"
+      },
+      {
+        title: "新兴主题", role: "把模型拉回现实", terms: ["委托—代理", "多渠道", "平台竞争"],
+        question: "广告主、代理算法和多个广告平台同时存在时，前面的理论还够用吗？",
+        summary: "现实中，广告主并不是把真实目标直接交给一个机器人后就退出。他还会策略性地设置预算、目标成本，并把资金分给多个渠道；多个平台也会为了广告预算彼此竞争。这一章把研究往上推了一层：不仅研究代理怎么竞价，还研究广告主怎么管理代理、渠道怎么协同、平台怎么竞争。",
+        analogy: "像一个家庭用同一笔旅行预算，同时委托多个订票平台；每个平台各自优化，但家庭关心的是整趟旅行的总效果。",
+        points: ["广告主与自动出价代理之间形成委托—代理问题，输入给代理的目标本身可能带有策略。", "全局预算或RoS把多个广告渠道绑在一起，单个平台的局部最优可能损害整体效果。", "按渠道分配预算有时能实现全局最优，而仅给每个渠道分别设置RoS目标可能失败。", "平台竞争会改变机制选择：孤立看更赚钱的规则，在竞争中未必最好。", "实证研究显示不同机制的排序和理论预测大体呼应，但非均匀策略和真实数据仍带来很大差异。"],
+        takeaway: "真正困难的地方正在从“每次怎么出价”转向“谁来设目标、钱怎么跨平台分、平台之间怎么博弈”。"
+      },
+      {
+        title: "结论", role: "把整张地图收起来", terms: ["研究版图", "理论与实践", "开放问题"],
+        question: "这个研究领域已经解决了什么，下一步最值得研究什么？",
+        summary: "最后一章把全文收束成一张研究地图：单个出价器的算法、多个出价器的均衡与效率、平台机制设计，以及更现实的广告主行为和多渠道竞争。基础理论已经形成体系，但真实平台中的动态学习、信息不完整、跨渠道约束和理论落地仍有大量空白。",
+        analogy: "像走完一座城市后摊开交通图：主干道已经清楚，但很多支路和拥堵规律仍待探索。",
+        points: ["自动出价研究连接在线优化、博弈论和机制设计。", "单点模型已有不少漂亮结论，跨层互动仍然是难点。", "未来需要更贴近真实平台的数据、行为模型和动态实验。"],
+        takeaway: "这篇综述不是给出一个终极算法，而是告诉你：这个领域的三层问题分别走到了哪里。"
+      }
+    ];
+
+    let current = 0;
+    const nav = document.getElementById("chapterNav");
+    const panel = document.getElementById("chapterPanel");
+
+    function render() {
+      nav.innerHTML = chapters.map((chapter, index) => `
+        <button class="${index === current ? "active" : ""}" data-index="${index}">
+          <b>${index + 1}</b><span>${chapter.title}</span>
+        </button>`).join("");
+
+      const chapter = chapters[current];
+      panel.innerHTML = `
+        <div class="meta"><span class="tag">第 ${current + 1} 章</span><span class="tag">${chapter.role}</span>${chapter.terms.map(term => `<span class="tag">${term}</span>`).join("")}</div>
+        <h2>${chapter.title}</h2>
+        <p class="question">它想回答：${chapter.question}</p>
+        <section class="block"><h3>白话解释</h3><p>${chapter.summary}</p></section>
+        <section class="block analogy"><h3>打个比方</h3><p>${chapter.analogy}</p></section>
+        <section class="block"><h3>这一章的关键点</h3><ol class="points">${chapter.points.map(point => `<li>${point}</li>`).join("")}</ol></section>
+        <section class="block takeaway">读完只记这一句：${chapter.takeaway}</section>
+        <div class="pager">
+          <button id="prev" ${current === 0 ? "disabled" : ""}>← 上一章</button>
+          <span class="progress">${current + 1} / ${chapters.length}</span>
+          <button id="next" ${current === chapters.length - 1 ? "disabled" : ""}>下一章 →</button>
+        </div>`;
+
+      nav.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+        current = Number(button.dataset.index);
+        render();
+        if (window.innerWidth < 800) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+      document.getElementById("prev").addEventListener("click", () => { if (current > 0) { current--; render(); } });
+      document.getElementById("next").addEventListener("click", () => { if (current < chapters.length - 1) { current++; render(); } });
+    }
+
+    render();
+  </script>
+</body>
+</html>

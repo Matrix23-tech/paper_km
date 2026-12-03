@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>团购广告的实时出价优化｜中文全文</title>
+  <meta name="description" content="Real-Time Bid Optimization for Group-Buying Ads 中文全文翻译" />
+  <script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]},svg:{fontCache:"global"}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{--ink:#1d2825;--muted:#66736e;--paper:#fbfaf6;--card:#fff;--line:#dce2dd;--green:#176b55;--lime:#d9ef8b;--blue:#315aa8;--shadow:0 18px 55px rgba(29,40,37,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(160deg,#eef7ef 0,#f7f3e7 34%,#f8f7f3 100%);color:var(--ink);font:16px/1.82 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .top{position:sticky;top:0;z-index:9;height:5px;background:#dfe7df}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--green),#84b845)}
+    .mast{padding:62px 24px 48px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 82% 10%,rgba(217,239,139,.9),transparent 26%),linear-gradient(135deg,#123e36,#176b55);color:#fff}
+    .mast-inner{max-width:1160px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d7eee7}.mast h1{margin:12px 0 8px;max-width:850px;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(35px,5.3vw,68px);line-height:1.08;letter-spacing:-.025em}.subtitle{font-size:18px;color:#deeee9}.authors{margin-top:26px;color:#c6dfd8}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 15px;color:#fff;background:rgba(255,255,255,.08);cursor:pointer;text-decoration:none;font:inherit}.btn.primary{background:var(--lime);border-color:var(--lime);color:#17342d;font-weight:700}
+    .layout{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:46px;padding:44px 24px 100px}.toc{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px)}.toc strong{font-size:13px;letter-spacing:.08em}.toc a{display:block;padding:5px 8px;border-left:2px solid transparent;color:#53615c;text-decoration:none;font-size:13px;line-height:1.4}.toc a.sub{padding-left:20px}.toc a.active{color:var(--green);border-left-color:var(--green);font-weight:700}
+    article{min-width:0}.notice,.abstract,.callout{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.86);box-shadow:var(--shadow)}.notice{padding:16px 20px;margin-bottom:26px;color:#53615c;font-size:14px}.abstract{padding:27px 30px;margin-bottom:42px}.abstract h2{margin-top:0}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{background:#e7f1ec;color:#245d4e;border-radius:999px;padding:4px 10px;font-size:12px}
+    section{scroll-margin-top:24px;margin:0 0 52px}h2{margin:0 0 16px;font:700 30px/1.25 Georgia,"Noto Serif SC",serif;color:#163d34}h3{margin:34px 0 10px;font:700 21px/1.35 Georgia,"Noto Serif SC",serif;color:#254d43}h4{margin:23px 0 7px;font-size:16px;color:#176b55}p{margin:0 0 15px}.lead{font-size:18px;color:#344842}.callout{padding:20px 23px;margin:24px 0;border-left:5px solid var(--green)}.callout b{color:var(--green)}
+    .equation{overflow-x:auto;margin:22px 0;padding:19px 22px;border:1px solid #d9e2dc;border-radius:14px;background:#f6faf7;text-align:center}.equation .num{float:right;color:var(--muted);font-size:13px}.definition{display:grid;grid-template-columns:145px 1fr;gap:8px 18px;margin:20px 0;padding:19px 22px;border-radius:14px;background:#eef5f1}.definition dt{font-weight:700;color:var(--green)}.definition dd{margin:0}
+    figure{margin:30px 0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}figure img{display:block;width:100%;height:auto;object-fit:contain;background:#fff}figcaption{padding:14px 18px;color:#53615c;font-size:14px;border-top:1px solid var(--line)}
+    ol.refs{padding-left:28px}.refs li{margin-bottom:8px;color:#3f4c48}.footnote{font-size:13px;color:#68736f;border-top:1px dashed var(--line);padding-top:12px}.appendix{background:#fff;border:1px solid var(--line);padding:28px;border-radius:18px}.backtop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:0;border-radius:50%;background:var(--green);color:#fff;box-shadow:var(--shadow);cursor:pointer;display:none}
+    @media(max-width:860px){.layout{display:block;padding-top:28px}.toc{position:relative;top:auto;max-height:none;margin-bottom:36px}.mast{padding-top:44px}.definition{grid-template-columns:1fr}.equation{text-align:left}.equation .num{float:none;display:block;text-align:right}}
+    @media print{.top,.toc,.actions,.backtop,.notice{display:none!important}.mast{background:#fff;color:#111;padding:25px 0}.subtitle,.authors,.eyebrow{color:#444}.layout{display:block;max-width:none;padding:20px 0}.abstract,figure,.appendix{box-shadow:none}body{background:#fff;font-size:12px}section{break-inside:auto}h2,h3,figure{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="progress"></div></div>
+  <header class="mast" id="top"><div class="mast-inner">
+    <div class="eyebrow">中文全文翻译 · arXiv:1206.0469v1 · 2012-06-03</div>
+    <h1>团购广告的实时出价优化</h1>
+    <div class="subtitle">Real-Time Bid Optimization for Group-Buying Ads</div>
+    <div class="authors">Raju Balakrishnan · Rushi P. Bhatt<br>亚利桑那州立大学 · Yahoo! Labs</div>
+    <div class="actions"><a class="btn primary" href="#abstract">开始阅读</a><button class="btn" onclick="window.print()">打印 / 保存 PDF</button><a class="btn" href="assets/original.pdf" target="_blank">查看英文原文</a></div>
+  </div></header>
+  <main class="layout">
+    <nav class="toc"><strong>文章目录</strong><div id="tocLinks"></div></nav>
+    <article>
+      <div class="notice">译者说明：本文按原文结构完整翻译，保留公式、图号、脚注、附录与参考文献。图中的英文坐标和图例保留原貌，中文图注给出含义。术语中，deal 译作“团购交易/团购广告”，tip 译作“达到成团门槛”。</div>
+      <section id="abstract">
+        <div class="abstract"><h2>摘要</h2>
+          <p>团购广告要求在交易到期前获得至少一定数量的顾客，正越来越多地被每日团购服务商采用。与传统网络广告不同，广告主在团购广告上的利润取决于距离到期还剩多少时间，以及还需要多少顾客才能达到最低成团人数。这两个量都随时间变化，因此，使利润最大的最优出价会随着每次展示机会而变化。传统的静态出价策略因而远非最优，必须实时优化出价，才能最大化竞价者的期望利润。广告交易平台提供的实时（即期）竞价，使这种在线利润优化成为可能。</p>
+          <p>为此，本文提出一种基于在线出价优化的团购交易实时竞价策略。我们把竞价者的期望利润写成出价金额的函数，并动态调整出价以最大化利润。为了满足在线竞价的时间限制，本文还给出缩短计算时间的方法。随后，我们说明实时广告选择、交易准入以及传统广告的实时出价，都可以看作该方法的特例。我们在包含 935 个广告、数百万次点击记录的数据流上评估所提出的出价、选择与准入策略。结果显示，相比现有策略，这些方法显著提高了利润；实验同时表明该方法对假设偏离具有稳健性，且计算耗时可接受。</p>
+          <div class="tags"><span class="tag">实时竞价</span><span class="tag">团购广告</span><span class="tag">利润优化</span><span class="tag">概率模型</span><span class="tag">Brent 优化</span></div>
+        </div>
+      </section>
+
+      <section><h2>1. 引言</h2>
+        <p>面向一群在线买家的商品与服务大幅折扣，是一个快速增长的市场。团购交易既能吸引新顾客，也能在规定的截止日期前为餐馆、旅行社等本地商户保证客流量 [1]。大多数交易由 Groupon、Groupbuy 等每日团购中介销售。过去，这些中介主要依赖电子邮件营销；如今，它们越来越多地在社交网络等网站投放横幅广告来吸引顾客。</p>
+        <p>与传统广告不同，团购中介只有在截止日期之前达到最低转化数量，也就是交易“成团”后，才能获得报酬。若未成团，广告主不仅拿不到收入，还会损失为购买展示机会所支付的费用；若达到或超过保证数量，广告主获得的收入等于实际转化数乘以每次转化报酬，这一点类似传统广告。Groupon、Groupbuy 等服务商采用的正是这种模式。电子邮件营销下，Groupon 的多数交易目前都能成团，但随着争夺商家的竞争加剧，以及营销转向展示广告，达到门槛会越来越难。本文策略可帮助团购广告主设置更激进的成团门槛，从而为商户带来更高销量。这一模型也容易扩展到其他团购活动，例如像保量展示广告那样对未达成门槛施加惩罚。</p>
+        <p>为了让团购广告竞价利润最大化，竞价者要以较低出价压低成本，却又必须赢得足够多的转化，在到期前兑现保证。提高出价会增加赢得展示的概率，从而提高成团概率；但它也会增加支付给广告交易平台的费用，压低利润。因此，出价必须在这两股相反力量之间求得最优。实现最大利润，需要根据剩余时间和已经获得的转化数动态优化出价。本文要解决的，就是在满足成团保证的同时尽量降低展示成本。</p>
+        <p>传统静态策略只优化一次展示的期望利润，对团购广告远非最优。关键区别在于：最优出价依赖距离到期的时间，以及满足保证还差多少次转化。例如，一笔交易只差少数几次转化就能成团：若即将到期，广告主应提高出价以赢得更多展示；若还有很长时间，则应降低出价，只赢取较小比例的展示，以减少向交易平台付款，因为较长时间内本来就会有更多用户访问。显然，最优出价是这些时变参数的函数，任何静态策略都会次优。RealMedia、DoubleClick、AdECN 等实时广告交易平台让动态优化成为现实。</p>
+        <p>由于收入以交易成团为条件，这一问题比传统的非保证广告竞价困难得多。除了上述动态变量，交易利润还取决于每次事件的报酬、其他竞价者的数量和出价分布、转化率以及拍卖机制 [12,9]。把所有静态和动态量写进期望利润并求最大值，本身就相当复杂；在线场景还要求计算足够快。</p>
+        <p>本文的方法分两步：（1）建立期望利润模型；（2）相对于出价求最大利润。第一步把期望利润写成出价、剩余时间、已完成转化、历史展示支出、拍卖机制、点击率、其他竞价者数量与分布的函数。随着竞价推进，这些参数中的许多都在变化。竞价者能够直接控制的只有自己的出价，因此第二步只对出价金额优化。当利润达到最优时，团购广告的出价与传统广告类似，处于对称贝叶斯—纳什均衡 [12,9]。</p>
+        <p>由于模型复杂，几乎不可能得到闭式解。虽然只有出价这一个优化变量，分析却表明目标函数既非凸，也非拟凸（单峰）。因此，很难找到一种在每个实例上都保证收敛到全局最优出价的方法；目标函数的导数甚至比目标本身更难求解。本文采用从多个起点启动、无需梯度的直接数值优化。</p>
+        <h3>运行时间压缩</h3><p>优化在线进行，必须尽量缩短计算时间。本文从多个层面处理：首先使用收敛很快的 Brent 优化器；其次针对典型参数重写目标函数；再把大型二项分布累积概率表达式近似成单项正态分布表达式；最后，由于相邻两次展示的最优出价通常只发生增量变化，在变化可忽略时复用上一次的最优出价。</p>
+        <h3>扩展</h3>
+        <p>许多相关问题的解可以直接从本文目标函数推出：</p>
+        <p><b>（i）交易选择。</b> 在每次展示机会中选择最有利可图的交易。结合最优出价与选择，本文推导每笔交易对该次展示的私有价值和边际利润增量；选择边际利润增量最大的交易，就是贪心意义下的最优选择。</p>
+        <p><b>（ii）交易准入。</b> 根据交易属性预测参与竞价是否可能有利可图。中介或广告主可据此接受或拒绝某个活动。本文表明，目标函数的一个特例与出价优化结合后，可以形成有效的准入控制。</p>
+        <p><b>（iii）无竞价选择。</b> 在发布商直接从库存中选择要展示的团购交易等无竞价场景，本文模型也能给出最优选择原则。</p>
+        <p><b>（iv）非保证广告。</b> 传统非保证广告的实时出价是本文优化的特例。当保证门槛为零时，目标函数退化为传统广告的期望利润，并得到已知的静态最优出价公式。因此，该方法把保证广告和非保证广告统一到同一实时出价框架中。</p>
+        <h3>评估与结果概览</h3><p>本文使用 935 个广告、930 万次展示的查询日志进行评估。首先，将实时策略与最优静态策略、基础自适应策略比较，结果显示利润显著提升。随后，即使竞争者出价偏离模型假设，利润仍然提高，说明策略稳健。运行时间实验显示优化耗时可以接受。最后，交易选择与准入实验也明显优于基线。</p>
+        <p>文章余下结构如下：第 2 节讨论相关工作；第 3 节定义符号和问题；第 4 节推导期望利润并提出优化方法；第 5 节介绍运行时间优化；第 6 节扩展到交易选择、准入和传统广告竞价；第 7 节给出实验；第 8 节总结。</p>
+      </section>
+
+      <section><h2>2. 相关工作</h2>
+        <p>Grabchak 等人 [11] 研究了保证型（团购）广告的最优选择。本文处理的是最优出价，而他们不考虑竞价，只研究离线交易选择。即便是本文讨论的无竞价选择子问题，两者也不同：本文要求转化数至少达到一个下限，而他们要求恰好达到某个转化数。</p>
+        <p>已有研究考察了不同的团购拍卖模型和出价机制 [2,6]，但“通过在线竞价卖出团购交易”这一问题主要是在每日团购网站兴起后才出现，现有团购拍卖模型尚未研究它。</p>
+        <p>在展示广告的分配与竞价方面，Ghosh 等人 [10] 研究了如何分配保证展示量，使质量分布能代表市场；Vee 等人 [15] 分析了在能够抽样未来随机需求时的在线最优匹配；Boutilier 等人 [3] 提出了展示广告实时竞价的拍卖机制。</p>
+        <p>预算约束下文本广告的最优排序也有大量研究。Mehta 等人 [13] 研究广告主预算有限时的文本广告最优分配；Buchbinder 等人 [4] 用更简单的原始—对偶分析得到相同竞争比。但它们处理的是文本广告排序/分配，并且展示数有上界；本文的团购保证是下界，所以并不是广义在线二分图匹配问题。</p>
+        <p>随着实时广告交易平台普及，相关工作逐渐增加。Chen 等人 [7] 把有预算上限的传统广告供给侧分配建模为在线约束优化匹配；Chakraborty 等人 [5] 研究广告交易平台如何在不超过各广告网络容量的前提下，只向部分网络发起实时竞价请求。据作者所知，团购交易的最优出价及本文所述扩展此前尚未被研究。</p>
+      </section>
+
+      <section><h2>3. 符号与问题定义</h2>
+        <p>每笔团购交易 $g$ 包含最低点击要求 $m$、到期时间 $e$、每次点击报酬（CPC）$\rho$ 和点击率（CTR）$\mu$：</p>
+        <div class="equation">$$g=\langle m,e,\rho,\mu\rangle$$</div>
+        <p>为便于叙述，下文以“保证点击数”为主；将 CTR 换成转化率（CVR）、将 CPC 换成每次行动报酬（CPA），即可用于保证转化；令 CTR 为 1，并使用每次展示成本（CPI），即可用于保证展示。<span class="footnote">原文此处把 CPA 误写成“click per action”，按语义译为每次行动报酬。</span></p>
+        <dl class="definition"><dt>$\psi_t$</dt><dd>二元指示变量；若时刻 $t$ 的出价成功、广告主赢得展示并向内容所有者付款，则为 1，否则为 0。</dd><dt>$c_t$</dt><dd>到时刻 $t$ 为止获得的点击数。</dd><dt>$t$</dt><dd>表示已经发生的用户访问/展示机会数量，而不是墙上时钟时间。</dd><dt>$h(b)$</dt><dd>出价到实际付款的映射，形式由拍卖机制、竞价者数量和出价分布决定。第一价格拍卖中 $h(b_j)=b_j$；第二价格拍卖可用次序统计量推导。</dd></dl>
+        <p>交易 $g$ 在时刻 $t$ 的利润为：</p>
+        <div class="equation"><span class="num">(1)</span>$$P_t=\begin{cases}\rho c_t-\sum_{j=0}^{t}h(b_j)\psi_j,&c_t\ge m\\-\sum_{j=0}^{t}h(b_j)\psi_j,&c_t\lt m\end{cases}$$</div>
+        <p>一旦保证已满足（$c_t\ge m$），保证交易的期望利润就与传统非保证广告相同。因此，本文关注的是尚未满足保证的阶段。</p>
+        <div class="callout"><b>出价问题。</b> 已知保证广告 $g=\langle m,e,\rho,\mu\rangle$ 和当前已获得转化数 $c_t$，求出价 $b_t$，使到到期前预计剩余的 $u_t$ 次用户访问所产生的期望利润最大。</div>
+        <p>在 $t=0$ 时，先根据参数期望值求出最优出价，这是当时可得的最佳估计。时间推进后，实际转化数和访问量会带来更准确的参数估计，因此系统不断依据当前状态和未来期望更新 $b_t$。本文假设 $u_t$ 已知，因为通常可以从流量统计中估计 [11]。</p>
+      </section>
+
+      <section><h2>4. 最大化利润</h2>
+        <p class="lead">本节根据交易的当前状态推导期望利润，再分析利润函数并用实时调价最大化它。</p>
+        <h3>4.1 期望利润</h3>
+        <div class="equation">$$P(\text{点击})=P(\text{点击}\mid\text{展示})P(\text{展示}\mid\text{出价})$$</div>
+        <p>第一个因子等于广告 CTR，在本文静态拍卖假设下为常数；第二个因子，即赢得展示的概率，会随出价上升。因此，满足点击保证的概率和期望收入会随出价上升；但向发布商支付的 $h(b)$ 同样上升，利润又倾向于下降。最优出价必须权衡这两个相反作用。</p>
+        <p>实时竞价中，多名广告主或中介对同一次展示报价，通常价高者获胜。<sup>1</sup> 竞价者的出价会因私有价值不同而变化，也可能为防止竞争者推断而主动随机化 [10]。因此，赢标是一次概率性的二元结果；连续竞价可假设相互独立，等价于成功概率随出价增加的伯努利试验。用户以获胜广告的 CTR 点击，又是一次伯努利试验。两者可合并为“竞价赢得点击”的复合试验，成功概率等于 CTR 与赢得展示概率之积。</p>
+        <p class="footnote"><sup>1</sup> 也可能按“出价 × CTR”的值最高者获胜；只需相应修改赢标概率即可纳入模型。</p>
+        <p>复合试验的成功次数服从二项分布。为便于表示，定义：</p>
+        <div class="equation"><span class="num">(2)</span>$$\Phi(r_t,u_t,b_t,\mu)=\sum_{j=r_t}^{u_t}{u_t\choose j}(\mu d(b_t))^j(1-\mu d(b_t))^{u_t-j}$$</div>
+        <div class="equation"><span class="num">(3)</span>$$\Theta(r_t,u_t,b_t,\mu)=\sum_{j=r_t}^{u_t}j{u_t\choose j}(\mu d(b_t))^j(1-\mu d(b_t))^{u_t-j}$$</div>
+        <p>其中，$\mu$ 为 CTR，$r_t$ 为满足保证还缺少的点击数。$d(b)$ 把出价映射为赢得展示的概率。在最高密封报价者获胜的第一/第二价格拍卖中，若总竞价者数为 $n$，则 $d(b)=CDF(b)^{n-1}$，其中 $CDF$ 是其他竞价者出价的累积分布函数。若出价在 $[l,u]$ 上均匀分布，则：</p>
+        <div class="equation">$$d(b)=\left(\frac{b-l}{u-l}\right)^{n-1}$$</div>
+        <p>其他分布，乃至每个竞争者服从不同分布的情形，也能得到类似形式 [9]。利润最优时，出价是对竞争者的最佳响应，因此处于对称贝叶斯—纳什均衡 [9,12]。依据显示原理 [8]，不失一般性，可把分析限制在诚实出价上；于是，对最优利润结果而言，上述出价分布假设等价于对竞价者私有价值分布的相同假设。</p>
+        <p>净期望利润为：</p>
+        <div class="equation"><span class="num">(4)</span>$$E(P_t)=c_t\rho\Phi(r_t,u_t,b_t,\mu)+\rho\Theta(r_t,u_t,b_t,\mu)-\left(\sum_{j=1}^{t-1}\psi_jh(b_j)+u_td(b_t)h(b_t)\right)$$</div>
+        <p>推导见附录 A-1。</p>
+        <h3>4.2 优化期望利润</h3>
+        <p>要相对于 $b_t$ 最大化式（4）。一种办法是求导并令导数为零，但导数可能包含大量项，解导数比直接求最优更困难，因此直接优化目标函数更快。</p>
+        <p>图 1 展示了目标函数随出价的变化。对数值优化有两点重要观察：（1）函数非凸；（2）甚至不是拟凸的单峰函数。二分或梯度下降可能陷入局部最优，无法保证找到全局最优，因此必须从多个点启动搜索。</p>
+        <p>出价高于竞争者分布的最大值时，赢标概率为 1；低于最小值时为 0。因此，即使不加外部约束，最优出价也总会落在分布的最小值与最大值之间，可按简单无约束问题处理。优化器从多个随机起点重启以规避局部极值。在线场景还要求快速收敛，所以本文采用 Brent 方法：它结合抛物线插值与黄金分割搜索；抛物线插值失败时，退回黄金分割搜索。</p>
+        <figure><img src="assets/figure-1.png" alt="目标函数随出价变化"><figcaption><b>图 1。</b> 目标函数随出价的变化。$c_t=20,r_t=5,\mu=0.002,\sum\psi_i=0$，一个竞争者，出价在 $[0,0.1]$ 上均匀分布。（i）$u_t=3000,\rho=15$ 时的精确二项分布；（ii）$u_t=2500,\rho=13$ 时的正态近似。</figcaption></figure>
+      </section>
+
+      <section><h2>5. 缩短运行时间</h2>
+        <p>出价优化必须在相邻展示机会之间在线完成。直接计算式（4）可能涉及数十万项，而展示机会间隔可能很短，所以必须把计算时间控制在可接受范围。除采用快速收敛的 Brent 优化器外，本文还使用以下近似与计算技巧。</p>
+        <h3>减少求和项数</h3><p>通常，为获得成团所需点击而需要的用户访问量远大于剩余点击数，即 $u_t\gg r_t$；只有到期前最后少量访问例外。利用这一点，把式（2）、（3）重写为：</p>
+        <div class="equation"><span class="num">(5)</span>$$\Phi=1-\sum_{j=0}^{r_t-1}{u_t\choose j}(\mu d(b_t))^j(1-\mu d(b_t))^{u_t-j}$$</div>
+        <div class="equation"><span class="num">(6)</span>$$\Theta=u_t\mu d(b_t)-\sum_{j=0}^{r_t-1}j{u_t\choose j}(\mu d(b_t))^j(1-\mu d(b_t))^{u_t-j}$$</div>
+        <p>这样可把计算量从数十万项减少到不足几百项。</p>
+        <h3>正态近似</h3><p>即便把 $u_t$ 的大规模求和换成 $r_t$ 项，二项 CDF 仍可能包含数百个组合数。中央极限定理允许在 $u_t$ 较大时，用单个正态 CDF 近似，并进行连续性校正：</p>
+        <div class="equation">$$\Phi\approx1-\frac{1}{\sqrt{2\pi u_t\mu d(b_t)(1-\mu d(b_t))}}\int_{0}^{r_t-0.5-u_t\mu d(b_t)}e^{-\frac{(x-u_t\mu d(b_t))^2}{2u_t\mu d(b_t)(1-\mu d(b_t))}}\,dx$$</div>
+        <p>该积分没有解析解，但可查正态 CDF 表或用有限解析式近似。把 $\Theta$ 标准化为 $\Theta'$：</p>
+        <div class="equation">$$\Theta'=\frac{1}{\sqrt{2\pi}}\int_{\frac{r_t-0.5-u_t\mu d(b_t)}{\sqrt{u_t\mu d(b_t)(1-\mu d(b_t))}}}^{\infty}ze^{-z^2/2}dz=\frac{1}{\sqrt{2\pi}}e^{-\frac{(r_t-0.5-u_t\mu d(b_t))^2}{2u_t\mu d(b_t)(1-\mu d(b_t))}}$$</div>
+        <div class="equation">$$\Theta\approx\sqrt{u_t\mu d(b_t)(1-\mu d(b_t))}\,\Theta'+u_t\mu d(b_t)$$</div>
+        <p>当 $u_t,r_t$ 较小时，正态近似偏差更大，而精确二项计算成本不高。因此采用常用经验规则：仅当 $u_t\mu d(b_t)(1-\mu d(b_t))\ge10$ 时使用正态近似。图 1 中的近似目标函数与原函数一样，既非凸也非拟凸，因此优化难点不变。</p>
+        <h3>设置起点</h3><p>一笔交易在相邻展示机会上的最优出价通常变化很小，因此把上一次的最优出价作为下一次优化的起点，可加速收敛。</p>
+        <h3>多个起点</h3><p>目标函数非凸，搜索需从多点启动。但相邻展示的最优值仅增量变化，不必每次都多点重启。本文只在最初 20 次展示机会中选取随机起点，取这些搜索结果中目标值最大的出价。对作者测试的所有交易，该策略都能收敛到最优值。</p>
+        <h3>重新计算频率</h3><p>因相邻机会变化很小，可以复用旧出价。实验中每 32 次展示机会才重新优化一次；但一旦产生点击，总会立即重算，因为新增一次点击可能导致最优出价发生不可忽略的变化。</p>
+      </section>
+
+      <section><h2>6. 对相关问题的扩展</h2>
+        <p>团购交易最优出价是一个一般问题，在特定假设下会退化为多个相关用例，因此本文的解也会相应退化为这些问题的解。图 2 总结了扩展及所需假设。</p>
+        <figure><img src="assets/figure-2.png" alt="团购广告竞价问题的扩展关系"><figcaption><b>图 2。</b> 在特定参数假设下，团购交易竞价可扩展或退化为多个相关问题。事件概率分别设为 CTR、1、CVR，可处理保证点击、保证展示、保证转化；设定边际利润、时间为 0、单一竞价者、保证为 0，又分别得到交易选择、交易准入、无竞价选择和传统非保证广告的最优出价。</figcaption></figure>
+        <p>图中向下三条分支表示，模型可直接变换为保证点击、展示或转化的活动。令 $\mu=CTR$，得到保证点击；令 $\mu=1$，得到保证展示；令 $\mu=CVR$，得到保证转化。向上的四条分支对应下述出价与选择问题。</p>
+        <h3>6.1 交易选择</h3><p>交易选择是在每次展示机会中选出最值得竞价的交易，以最大化期望利润。考虑在线性质，本文采用贪心选择：选择该次展示带来边际利润最大的交易。边际利润是赢得展示和未赢得展示时的期望利润之差；再加上出价，得到边际收入：</p>
+        <div class="equation"><span class="num">(7)</span>$$E(v_{it})=E(P_{i(t+1)}\mid\psi_t=1)-E(P_{i(t+1)}\mid\psi_t=0)+b_t$$</div>
+        <div class="equation"><span class="num">(8)</span>$$E(v_{it})=\mu\rho_i\left[(c_t+r_t-1){u_t-1\choose r_t-1}(\mu d(b_t))^{r_t-1}(1-\mu d(b_t))^{u_t-r_t}+\Phi(r_t-1,u_t-1,b_t,\mu)\right]$$</div>
+        <p>推导见附录 A-2。该边际收入就是团购竞价者对该次展示的期望私有价值，与传统广告的私有价值同构；同样，$E(v_{it})-b_t$ 是时刻 $t$ 展示交易 $i$ 的期望利润。</p>
+        <p>选择时，先按第 4 节为每笔交易优化出价，再把最优出价代入式（8）计算私有价值，最后选择期望利润增量最大的交易参与竞价。交易组合的选择是更难的组合优化问题，留待未来研究。</p>
+        <h3>6.2 交易准入</h3><p>准入标准判断一笔交易是否可能盈利。它可由最优出价的特例直接得到：若 $t=0$ 时最大期望利润为正，则接受该广告。式（4）在 $t=0$ 退化为：</p>
+        <div class="equation"><span class="num">(9)</span>$$E(P_t)=c_t\rho\Phi(r_t,e,b_t,\mu)+\rho\Theta(r_t,e,b_t,\mu)-ed(b_t)h(b_t)$$</div>
+        <p>其中 $e$ 是到期前预计的访问数。把出价优化到最大利润后代入式（9），若期望利润为正，则认为交易可准入。<sup>2</sup></p><p class="footnote"><sup>2</sup> 也可以用一个正的利润阈值，而不是零，作为准入标准。</p>
+        <h3>6.3 无竞价选择</h3><p>若没有竞争者，即竞价者总数为 1，问题退化为从多个团购交易中进行选择；也可理解为发布商直接选择展示哪笔交易。此时对所有 $b_t$ 都有 $d(b_t)=1$。因为它只是竞价选择的特例，本文不单独评估。也可把它建模为离线问题，寻找使交易组合利润最大的交易集合；这一最优离线组合问题留待未来研究。</p>
+        <h3>6.4 非保证广告</h3><p>当最低点击保证为零时，模型退化为传统非保证广告。令式（4）中的 $r_t=0$：</p>
+        <div class="equation">$$E(P_t)=c_t\rho+\rho\mu u_td(b_t)-\left(\sum_{j=1}^{t-1}\psi_jh(b_j)+u_td(b_t)h(b_t)\right)$$</div>
+        <p>只考虑一次展示（$u_t=1$）并忽略历史利润常数，得到 $E(P_t)=d(b_t)(\rho\mu-h(b_t))$。在第一价格拍卖中，若共有 $n$ 名竞价者，竞争者的出价累积分布为 $F(v)$，则 $d(b_t)=F(b_t)^{n-1}$，从而：</p>
+        <div class="equation">$$E(P_t)=F(b_t)^{n-1}(\rho\mu-b_t)$$</div>
+        <p>这与现有传统广告静态最优出价的利润表达式相同 [9,12]，说明现有公式在静态环境中已经最优。因此，在静态环境里，实时竞价不会比非保证广告的静态竞价更好；但在动态环境中会改善利润 [7]。换言之，本文方法也提供了应对传统广告参数变化的策略，例如 CTR 估计或竞争者出价分布发生改变。</p>
+      </section>
+
+      <section><h2>7. 评估与结果</h2>
+        <h3>数据集与基线</h3><p>作者从 3.3 亿次展示的点击日志中随机选取 935 个广告，共 930 万次展示；每个广告至少有 5 次点击和 1000 次展示。日志记录每次展示以及是否被点击。</p>
+        <p>第一个基线是最优静态竞价者：根据竞争者数量与出价分布计算最优出价 [9]，在没有保证时是最优的。第二个是基础自适应竞价者，其出价为 $\text{staticOptimal}+r_t/u_t-CTR$。若所需点击率高于 CTR，就在静态最优价上加价，反之则降价。初步实验还测试了随机出价，但它远差于其他方法，因此结果图中未展示。</p>
+        <h3>7.1 出价利润比较</h3><p>实验把所提实时（RT）竞价者和各基线逐一放入“重放”的点击日志，与随机竞价者竞争。RT 竞价者先对某广告的第一次展示出价；若高于随机竞争者，就赢得展示；如果日志显示该展示发生点击，则交易获得点击。之后依次处理第二次、第三次展示。各基线用同一批随机竞争者和同一组广告重放，比较实际利润。连续展示通常来自不同用户，可视为独立，因而这种重放能近似在线实验。实验每次只改变一个重要参数，以分离其影响。</p>
+        <p>传统广告日志没有到期时间与所需点击数，因此把日志中每个广告的展示总数设为到期时间，并在合理范围内扫描最低点击要求。决定利润的是最低点击数与到期时间之比，而不是到期时间本身；不同广告的展示总数又自然形成了对到期时间的扫描。每个广告的 CTR 以点击数除以展示数估计。<sup>3</sup></p><p class="footnote"><sup>3</sup> CTR 估计与预测本身是一个已有大量研究的独立问题 [14]。</p>
+        <p>日志没有竞价记录，因此竞争者出价由不同随机分布生成。竞价者本来就可能随机出价以防对手猜测 [10]；即使采用本文最优策略，也可通过在不同时间槽随机挑选交易来实现。在所有人都采用最优策略的贝叶斯—纳什均衡中，出价分布假设可等价为广告主私有价值分布假设。最大熵、假设最少的均匀分布最难预测和优化，因此主要实验采用它；固定价等其他更易预测的分布，通常会带来更高利润。</p>
+        <figure><img src="assets/figure-3.png" alt="实时出价、静态出价和基础自适应出价的利润比较"><figcaption><b>图 3。</b> RT 竞价者与最优静态、基础自适应竞价者的平均利润。（a）四名竞价者，竞争出价均匀分布于 $[0,0.04]$，组（10）的每次点击报酬 $\rho=10$；组（20）把 $\rho$ 加倍到 20。（b）组（4）把竞争出价区间改为 $[0,0.02]$；组（2）把竞价者数量从四名降为两名。</figcaption></figure>
+        <p>图 3 的四组实验都显示，对所有最低点击要求 $m$，RT 的利润始终超过基线。随着 $m$ 增加，所有利润下降，但 RT 的提升可高达 70%—150%。例如组（10）在 $m=150$ 时，提升率为 $(13.74-4.86)/4.86=1.45$。唯一例外是 $m=0$ 时，RT 与静态最优相同，这正对应第 6.4 节：非保证广告的静态最优策略是 RT 的特例。$m$ 越大，RT 与静态策略的绝对差和相对差都越大。基础自适应策略多数情况下比静态策略更差，因为它只考虑部分参数；最优出价依赖大量参数，简单直觉规则通常表现不好。</p>
+        <p>其余三组分别把 $\rho$、竞争出价分布和竞价者数量相对组（10）改变一倍。组（20）提高 $\rho$ 后，利润增幅超过线性：收入随 $\rho$ 线性增加，但展示成本不变，所以“收入减成本”的利润增长更快。组（4）降低竞争者出价，使最优出价下降、利润上升；组（2）减少竞争者数量，也产生同样效果。</p>
+        <p>图 4 进一步放松竞争者假设。组（G）把竞争出价从均匀分布改为均值 0.02、标准差 0.01 的高斯分布；组（R）检验模型假设被违反时的稳健性。高斯情形中，RT 仍优于基线，而且因高斯分布熵较低、更容易优化，利润高于图 3 的均匀分布。稳健性实验中，RT 与静态竞价者仍假设三名竞争者在 $[0,0.04]$ 均匀出价，但其中两名实际服从高斯分布；RT 依然以明显幅度领先。与组（10）利润相近，可能是“假设错误”的负面作用和“高斯更易预测”的正面作用互相抵消。</p>
+        <figure><img src="assets/figure-4-5.png" alt="出价分布稳健性与运行时间"><figcaption><b>图 4（左）。</b> 高斯分布组（G）与分布假设偏离组（R）的利润。<b>图 5（右）。</b> 优化时间随最低点击要求近似线性增加，最高仍不足 0.2 毫秒/展示。</figcaption></figure>
+        <h3>7.2 运行时间评估</h3><p>实验在一台共享机器上进行：16GB 内存、两颗 2.54GHz 双核 CPU，并启用第 5 节全部优化。式（5）、（6）中，对耗时影响最大的是最低点击要求 $m$，因为求和项数随 $m$ 增长；其他参数影响很小。图 5 表明耗时如预期随 $m$ 线性上升，最高不到每次展示 0.2 毫秒，完全可接受。</p>
+        <h3>7.3 交易选择</h3><p>实时选择与静态最优选择比较；后者偏好按 $CTR\times CPC-\text{bid}$ 计算的私有价值更高的广告。为避免极高 CTR 广告压倒其他广告、使选择变得过于容易，作者从 935 个广告中删除 CTR 高于 0.02 的广告，再把剩余 823 个随机分成每组 4 个。各组独立实验并取平均利润。参数设为：$\rho=20$，总用户访问 15000；每个广告的到期时间取 15000 与其日志展示数的较小值；竞价者总数为 4；竞争出价均匀分布于 $[0,0.04]$。每笔交易的最低点击要求从 0 到横轴最大值之间均匀随机抽取。</p>
+        <p>每次从组内选择最佳广告时，先用 RT 竞价者优化各广告出价；再用式（8）进行实时选择，并用 $CTR\times CPC-\text{bid}$ 做静态选择。为把“选择”带来的利润改善与“竞价”改善分开，两种选择之后都使用 RT 策略实际竞价。图 6（a）显示：最低点击要求为 0 时，实时与静态选择同样最优；要求提高后，实时选择获得明显更高利润，且相对提升随要求上升。高要求处的利润波动来自最低点击要求的随机分配。</p>
+        <h3>7.4 交易准入</h3><p>把第 6.2 节的准入控制与不做准入时的平均利润比较。优化出价后代入式（9），只有期望利润为正的交易才交给竞价者。图 6（b）显示，在某些 $m$ 上，准入能把平均利润提高六倍以上；静态和 RT 竞价都得到提升，说明准入效果与具体竞价方法无关，而 RT 一如前述仍显著优于静态。</p>
+        <p>$m=0$ 时，日志中全部广告都具有正期望利润。随着 $m$ 增加，准入会排除更多低利润广告，因此平均利润不再单调下降。RT 有无准入时的总利润几乎完全相同，说明准入没有错误剔除能赚钱的广告。无准入时，RT 对负期望利润广告会出价 0，将损失降为 0；准入并不再增加总利润，却能用更少的广告和用户访问取得相同利润，把剩余访问留给其他广告。</p>
+        <figure><img src="assets/figure-6.png" alt="实时交易选择与准入控制评估"><figcaption><b>图 6。</b>（a）实时选择与静态选择比较；（b）准入控制显著提高静态和 RT 竞价者的单笔交易平均利润。RT 有无准入时总利润几乎相同，表明没有假阴性。</figcaption></figure>
+      </section>
+
+      <section><h2>8. 结论</h2>
+        <p>团购交易是一类新兴在线广告，要求达到最低购买人数。对销售这些交易的广告主或中介而言，优化出价是实现最大利润的必要条件。现有策略没有考虑事件最低人数保证和到期时间，因此对团购交易是次优的。</p>
+        <p>本文提出保证型交易的实时竞价策略，把期望利润写成交易动态、静态参数的函数。目标函数被证明是非凸的，因此相对于出价进行数值优化。为满足严格在线时限，作者采用多种近似与运行时间优化。利用模型的一般性，本文又把它扩展到交易选择、交易准入、无竞价场景下的选择，以及非保证广告的实时竞价。</p>
+        <p>在数百万条点击日志上，所提方法相比基础自适应策略和现有静态策略显著提高利润；耗时可接受，在假设被违反时依然稳健。扩展实验还表明，交易选择与准入控制都能带来可观的利润改善。</p>
+      </section>
+
+      <section><h2>参考文献</h2><ol class="refs">
+        <li>“Daily deals rescue local-ad market,” <i>Wall Street Journal</i>, 2011-06-14.</li><li>K. Anand and R. Aron. “Group buying on the web: A comparison of price-discovery mechanisms.” <i>Management Science</i>, 1546–1562, 2003.</li><li>C. Boutilier, D. Parkes, T. Sandholm, and W. Walsh. “Expressive banner ad auctions and model-based online optimization for clearing.” <i>AAAI</i>, 2008.</li><li>N. Buchbinder, K. Jain, and J. Naor. “Online primal-dual algorithms for maximizing ad-auctions revenue.” <i>Algorithms–ESA 2007</i>, 253–264, 2007.</li><li>T. Chakraborty, E. Even-Dar, S. Guha, Y. Mansour, and S. Muthukrishnan. “Selective call out and real time bidding.” <i>Internet and Network Economics</i>, 2010.</li><li>J. Chen, X. Chen, and X. Song. “Bidder’s strategy under group-buying auction on the internet.” <i>IEEE Transactions on Systems and Human</i>, 32(6):680–690, 2002.</li><li>Y. Chen, P. Berkhin, B. Anderson, and N. Devanur. “Real-time bidding algorithms for performance-based display ad allocation.” <i>KDD</i>, 2011.</li><li>P. Dasgupta, P. Hammond, and E. Maskin. “The implementation of social choice rules: Some general results on incentive compatibility.” <i>Review of Economic Studies</i>, 46(2):185–216, 1979.</li><li>D. Easley and J. Kleinberg. <i>Networks, Crowds, and Markets: Reasoning about a Highly Connected World</i>. Cambridge University Press, 2010.</li><li>A. Ghosh, P. McAfee, K. Papineni, and S. Vassilvitskii. “Bidding for representative allocations for display advertising.” <i>Internet and Network Economics</i>, 208–219, 2009.</li><li>M. Grabchak, N. Bhamidipati, R. Bhatt, and D. Garg. “Adaptive policies for selecting Groupon style chunked reward ads in a stochastic knapsack framework.” <i>WWW</i>, 167–176, ACM, 2011.</li><li>V. Krishna. <i>Auction Theory</i>. Academic Press, 2009.</li><li>A. Mehta, A. Saberi, U. Vazirani, and V. Vazirani. “Adwords and generalized online matching.” <i>Journal of the ACM</i>, 54(5):22-es, 2007.</li><li>M. Richardson, E. Dominowska, and R. Ragno. “Predicting clicks: estimating the click-through rate for new ads.” <i>WWW</i>, 521–530, 2007.</li><li>E. Vee, S. Vassilvitskii, and J. Shanmugasundaram. “Optimal online assignment with forecasts.” <i>EC</i>, 109–118, ACM, 2010.</li>
+      </ol></section>
+
+      <section><h2>附录</h2><div class="appendix">
+        <h3>A-1　式（4）的推导</h3><p>令 $G$ 表示达到保证点击数的事件，$R,C$ 分别表示收入和成本：</p>
+        <div class="equation"><span class="num">(A-1)</span>$$E(P_{it})=P(G)[E(R\mid G)-E(C\mid G)]-P(\neg G)E(C\mid\neg G)$$</div>
+        <h4>成本</h4><p>到时刻 $t$，已经为展示支付 $\sum_{j=1}^{t-1}\psi_jb_j$。未来成本是剩余 $u_t$ 次机会中的期望付款。令 $D$ 表示这段时间内的展示总数，则：</p>
+        <div class="equation">$$E(D)=E(D\mid G)P(G)+E(D\mid\neg G)P(\neg G)$$</div>
+        <p>展开条件期望：</p>
+        <div class="equation">$$\begin{aligned}E(D)&=P(G)\sum_{j=1}^{u_t}jP(D=j\mid G)+P(\neg G)\sum_{j=0}^{u_t}jP(D=j\mid\neg G)\\&=\sum_{j=1}^{u_t}j[P((D=j)\land G)+P((D=j)\land\neg G)]\\&=\sum_{j=1}^{u_t}jP(D=j)\end{aligned}$$</div>
+        <p>展示次数服从成功概率为 $p_d$ 的二项分布，因此 $E(D)=p_du_t$，未来期望成本为 $b_tp_du_t$。<sup>4</sup></p><p class="footnote"><sup>4</sup> 原文为说明清楚，分别计算达到保证与未达到保证两种事件下的期望展示数；因为看上去“是否达到保证”可能影响展示数的期望。</p>
+        <h4>收入</h4><p>只有发生 $G$ 才有收入。总期望收入由已实现点击收入和未来点击收入组成。令 $R_f$ 为未来收入、$V$ 为未来点击数：</p>
+        <div class="equation">$$E(R\mid G)=c_t\rho_i+E(R_f\mid G),\qquad E(R_f\mid G)=\rho_i\sum_{j=r_t}^{u_t}j\frac{P(V=j)}{P(G)}$$</div>
+        <p>因此：</p>
+        <div class="equation">$$E(R\mid G)P(G)=P(G)c_t\rho_i+\rho_i\sum_{j=r_t}^{u_t}jP(V=j)$$</div>
+        <p>这是成功概率为 $\mu p_d$ 的伯努利试验，于是：</p>
+        <div class="equation">$$P(G)=\sum_{j=r_t}^{u_t}{u_t\choose j}(\mu p_d)^j(1-\mu p_d)^{u_t-j}$$</div>
+        <div class="equation">$$E(R\mid G)P(G)=P(G)c_t\rho_i+\rho_i\sum_{j=r_t}^{u_t}j{u_t\choose j}(\mu p_d)^j(1-\mu p_d)^{u_t-j}$$</div>
+        <p>把收入与成本代回式（A-1），并令 $p_d=d(b_t)$、付款写成 $h(b_t)$，即得到式（4）：</p>
+        <div class="equation">$$E(P_{it})=c_t\rho\Phi+\rho\Theta-\left(\sum_{j=1}^{t-1}\psi_jh(b_j)+u_td(b_t)h(b_t)\right)$$</div>
+        <h3>A-2　式（8）的推导</h3><p>赢得展示后，以概率 $\mu$ 发生转化，以概率 $1-\mu$ 不发生转化。忽略单次展示导致的最优出价微小变化，则：</p>
+        <div class="equation">$$\begin{aligned}E(P_{i(t+1)}\mid\psi_t=1)=&\ \mu\rho_i[(c_t+1)\Phi(r_t-1,u_t-1,b_t,\mu)+\Theta(r_t-1,u_t-1,b_t,\mu)]\\&+(1-\mu)\rho_i[c_t\Phi(r_t,u_t-1,b_t,\mu)+\Theta(r_t,u_t-1,b_t,\mu)]\\&-\left(\sum_{j=1}^{t-1}\psi_jb_j+b_t+p_d(u_t-1)b_t\right)
+        \end{aligned}$$</div>
+        <p>若没有赢得该次展示：</p>
+        <div class="equation">$$E(P_{i(t+1)}\mid\psi_t=0)=c_t\rho_i\Phi(r_t,u_t-1,b_t,\mu)+\rho_i\Theta(r_t,u_t-1,b_t,\mu)-\left(\sum_{j=1}^{t-1}\psi_jb_j+p_d(u_t-1)b_t\right)$$</div>
+        <p>代入式（7）并化简：</p>
+        <div class="equation">$$\begin{aligned}E(v_{it})=\mu\rho_i\bigg[&(c_t+r_t-1){u_t-1\choose r_t-1}(\mu p_d)^{r_t-1}(1-\mu p_d)^{u_t-r_t}\\&+\Phi(r_t-1,u_t-1,b_t,\mu)\bigg]\end{aligned}$$</div>
+        <p>这就是式（8）。</p>
+      </div></section>
+    </article>
+  </main>
+  <button class="backtop" aria-label="返回顶部" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <script>
+    const headings=[...document.querySelectorAll('article h2,article h3')];
+    headings.forEach((h,i)=>{if(!h.id)h.id=`section-${i+1}`});
+    const toc=document.querySelector('#tocLinks');
+    headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName==='H3'?'sub':'';toc.appendChild(a)});
+    const links=[...toc.querySelectorAll('a')];
+    const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}})},{rootMargin:'-18% 0px -70%'});headings.forEach(h=>io.observe(h));
+    const progress=document.querySelector('.progress'),back=document.querySelector('.backtop');
+    addEventListener('scroll',()=>{const d=document.documentElement;progress.style.width=(100*d.scrollTop/(d.scrollHeight-d.clientHeight))+'%';back.style.display=d.scrollTop>700?'block':'none'},{passive:true});
+  </script>
+</body>
+</html>

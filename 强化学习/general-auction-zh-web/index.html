@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="《搜索广告的通用拍卖机制》全文中文翻译">
+  <title>搜索广告的通用拍卖机制｜全文中文翻译</title>
+  <script>
+    window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]]},svg:{fontCache:"global"}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{--paper:#fffefa;--canvas:#f1f2ed;--ink:#24302d;--muted:#727d77;--accent:#9b4e32;--line:#dce1da;--soft:#f4f1e8;--green:#365b4c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.9 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:var(--accent)}.top{position:sticky;z-index:20;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(241,242,237,.94);backdrop-filter:blur(12px)}.brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--accent)}button{border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.layout{display:grid;grid-template-columns:230px minmax(0,920px);gap:36px;max-width:1240px;margin:auto;padding:0 24px}.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 106px);overflow:auto;padding:10px 0 25px}.toc-title{margin:0 0 15px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.12em}.toc a{display:block;padding:5px 9px;border-left:2px solid transparent;color:#66716b;text-decoration:none;font-size:13px;line-height:1.5}.toc a.sub{padding-left:22px;font-size:12px}.toc a.active{border-left-color:var(--accent);color:var(--accent);background:#9b4e3208}.toc-note{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}main{min-width:0;padding:58px 62px;background:var(--paper);border-left:1px solid var(--line);border-right:1px solid var(--line)}article{max-width:800px;margin:auto}.meta{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.09em}h1{margin:14px 0 8px;font:650 42px/1.35 "Songti SC",Georgia,serif;letter-spacing:-.03em}.original{margin:0 0 26px;color:var(--green);font:20px/1.5 Georgia,serif}.authors{padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.note{margin:24px 0;padding:13px 17px;border:1px solid #e5dfcf;background:var(--soft);color:#6d6a61;font-size:12px}h2{margin:62px 0 20px;padding-top:25px;border-top:1px solid var(--line);font-size:27px;line-height:1.45}h3{margin:38px 0 15px;font-size:20px}h4{margin:27px 0 10px;font-size:16px}p{margin:14px 0;text-align:justify}li{margin:7px 0}.definition,.theorem,.lemma,.example,.algorithm{margin:22px 0;padding:15px 18px;border-left:3px solid var(--green);background:#f5f7f3}.theorem,.lemma{border-left-color:var(--accent);background:#faf5f1}.label{font-weight:750}.algorithm{border:1px solid #9dad9f;border-top:3px solid var(--green)}.algorithm ol{margin:8px 0}.case{padding-left:16px;border-left:2px solid var(--line)}.formula{overflow-x:auto;margin:19px 0;padding:12px;text-align:center;background:#fbfbf8}.caption{font-size:13px;color:var(--muted);text-align:center}.figure{margin:25px 0;padding:18px;border:1px solid var(--line);background:#fff}.figure svg{display:block;width:min(100%,620px);height:auto;margin:auto}.refs{padding-left:24px}.refs li{margin:12px 0;font:14px/1.65 Georgia,"Times New Roman",serif}.pager{display:flex;justify-content:space-between;margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}#tocToggle{display:none}@media(max-width:780px){.top{height:58px;padding:0 14px}.layout{display:block;padding:0}.toc{display:none;position:fixed;z-index:19;top:58px;bottom:0;left:0;width:min(84vw,330px);max-height:none;padding:22px;background:var(--canvas);border-right:1px solid var(--line)}.toc.open{display:block}#tocToggle{display:inline-block}main{padding:34px 22px;border:0}h1{font-size:32px}h2{font-size:24px}p{font-size:15px}.top .tools button:not(#tocToggle){display:none}}@media print{.top,.toc,.progress{display:none}.layout{display:block;max-width:none;padding:0}main{border:0;padding:0}h2,h3{break-after:avoid}.definition,.theorem,.lemma,.example,.algorithm,.figure{break-inside:avoid}@page{size:A4;margin:17mm}}
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top"><div class="brand"><span>GAM</span> · 论文阅读室</div><div class="tools"><button id="tocToggle">目录</button><button onclick="window.print()">打印 / PDF</button></div></header>
+<div class="layout">
+  <aside class="toc" id="toc"><p class="toc-title">目录 / CONTENTS</p><nav id="nav"></nav><p class="toc-note">20 页原文 · 全文中文译本<br>定理、证明与附录完整保留</p></aside>
+  <main><article>
+    <div class="meta">全文中文译本 · ARXIV:0807.1297V1 · 2008-07-08</div>
+    <h1>搜索广告的通用拍卖机制</h1>
+    <p class="original">General Auction Mechanism for Search Advertising</p>
+    <div class="authors">Gagan Aggarwal · S. Muthukrishnan · Dávid Pál · Martin Pál<br>2008 年 7 月 3 日</div>
+    <div class="note">译文说明：依据用户提供的 20 页 PDF 全文翻译。公式、定义、引理、定理和参考文献编号与原文一致；变量名、算法名及人名保留原文。原文中的拼写或排版问题按语义校正，但不改变论证。</div>
+
+    <h2 id="abstract">摘要</h2>
+    <p>在赞助搜索中，搜索结果页上有若干广告位，需要分配给一组竞争展示广告的广告主。这形成了一个二分匹配市场，通常通过自动拍卖完成市场出清。人们已经提出多种拍卖机制，其中广义第二价格拍卖（GSP）的变体在实践中得到广泛使用。</p>
+    <p>关于二分匹配市场已有丰富研究，它们建立在 Gale-Shapley 稳定婚姻模型和 Shapley-Shubik 指派模型之上。这些研究深入揭示了此类市场中稳定结果的结构及其激励性质。</p>
+    <p>本文用带线性效用的指派模型刻画广告拍卖，并把模型扩展为允许针对特定竞价者和物品设定最高价与最低价。常用的 GSP 或著名的 Vickrey-Clarke-Groves（VCG）机制，都可以解释为：在适当定义竞价者偏好后，计算一个“竞价者最优稳定匹配”。不过，我们的模型能够容纳更丰富的竞价者和偏好。</p>
+    <p>我们证明：该模型中稳定匹配必然存在；在非退化假设下，竞价者最优稳定匹配也存在。我们给出一个多项式时间的快速算法，并据此设计出一个真实机制。它推广了 GSP，对利润最大化竞价者具有真实性，能够正确实现竞价者特定最低价、位置特定出价等功能，并适用于多种竞价者和偏好的混合。本文的主要技术贡献是证明竞价者最优匹配的存在性以及所得机制的（群体）策略无关性；证明均通过对匹配算法的执行过程进行归纳完成。</p>
+
+    <h2 id="s1">1 引言</h2>
+    <p>互联网广告是匹配市场的典型例子：$n$ 个广告主（竞价者）竞争内容发布商或搜索引擎出售的 $k$ 个广告位（物品）。互联网广告和赞助搜索拍卖受到学术界广泛关注，已有许多论文讨论广告位定价及其向广告主分配的问题。</p>
+    <p>经典匹配市场模型包括 Gale 和 Shapley [14] 的稳定婚姻模型，以及 Shapley 和 Shubik [24] 的指派模型。对于这些模型及其许多扩展，我们已经较好地理解其稳定结果（“均衡”）的结构与激励性质。本文利用已有的稳定匹配研究来分析赞助搜索。</p>
+    <p>我们观察到，现有赞助搜索拍卖机制，尤其是 GSP 和 VCG 的各种变体，本质上只是在一个适当定义的模型中计算稳定匹配。本文明确写出该模型，并提出一个把现有机制作为特例的新拍卖机制。该模型足够灵活，允许不同竞价者、不同位置具有各自的最低价和最高价，也允许不同广告位拥有不同价值。已有研究大多没有处理最低价等实践中很重要的功能。</p>
+    <p>不仅如此，我们的竞价者偏好模型覆盖的不只是利润最大化行为，即不要求竞价者的收益对支付呈拟线性。例如，一个竞价者希望在价格不超过某个参数 $m$ 的前提下获得尽可能高的位置，他显然不是在最大化利润，但这种偏好可以由本文模型表达。纳入这类竞价者，既是为了正确建模此前未被分析的 GSP 变体，也因为基础 GSP 对这一类竞价者恰好是真实的。</p>
+    <p>本文机制向每个竞价者征集偏好，然后直接根据这些偏好计算竞价者最优稳定匹配。该机制是真实的；如果参与者之间不允许转移货币，它甚至具有群体策略无关性。</p>
+    <p>在算法方面，我们说明如何在 $O(nk^3)$ 时间内计算竞价者最优稳定匹配的分配与价格，其中 $n$ 是竞价者数量，$k$ 是待售广告位数量。算法扩展了用于寻找二分图最大权匹配的匈牙利算法。思路本身简单，但为了保证正确性并满足搜索广告的速度要求，需要仔细处理细节。竞价者最优匹配的存在性证明以及建立机制真实性的关键引理，都按照算法执行过程归纳证明。</p>
+
+    <h2 id="s2">2 相关工作</h2>
+    <h3 id="s2m">匹配市场</h3>
+    <p>Gale-Shapley 婚姻模型 [14] 和 Shapley-Shubik 指派模型 [24] 是匹配市场理论中的两个标准模型。</p>
+    <p>婚姻模型给定男人集合 $I$ 与女人集合 $J$，每个人都对异性成员给出排序，双方要一一匹配。如果不存在一男一女同时更喜欢彼此而不是各自当前伴侣，则匹配是稳定的。稳定匹配一定存在，可以用延迟接受算法找到。该算法找到的匹配是“男性最优”的，即每个男性都更喜欢它而不是任何其他稳定匹配。此外，使用延迟接受算法时，没有男性有动机谎报真实偏好次序 [22]。</p>
+    <p>指派模型 [24]（另见 [21,9]）有所不同：每个参与者从与另一侧不同成员匹配中得到特定价值，伴侣之间允许边支付。每个人都最大化自己的收益，即伴侣价值与来自伴侣的货币支付（正或负）之和。线性规划论证保证稳定结果集合非空。事实上，每个稳定结果都对应最大权匹配，参与者收益对应最大匹配线性规划的对偶变量。男性最优结果一定存在，其分配和价格与最大权匹配的 VCG 机制相同 [19,6]。</p>
+    <p>这两个模型已有许多变体和扩展，综述见专著 [23]。文献 [8,9,4,5] 考虑了支付上的非线性收益函数。即使在这种一般情形下，男性最优稳定匹配仍存在 [8]；在男性最优拍卖机制中，如实揭示效用（收益）函数是每个竞价者的弱占优策略。不过这些结果要求效用函数连续、严格单调，并定义在整个 $(-\infty,+\infty)$ 上，因此不能直接用于本文环境。</p>
+    <p>Kelso 和 Crawford [17] 等人提出多对一变体，其中企业可以雇用多名工人。Fujishige 和 Tamura [13] 最近提出非常一般的多对多线性效用模型，每个工人可与多家企业合作，并允许对任意一对参与者间的支付范围设置上下界。在一种称为 $M^{\natural}$ 凹性的收益函数假设下，他们证明稳定结果存在并给出寻找算法。</p>
+    <p>本文模型是具有线性收益的指派模型。由于假设竞价者与物品一对一匹配，它是 Fujishige-Tamura 模型的特例。除证明非空外，我们还证明稳定匹配集合存在竞价者最优元素、基于该元素的拍卖机制是真实的，并给出高效算法。Fujishige 和 Tamura 通过一个与本文略相似的算法证明了一般模型中的稳定匹配存在性，但没有给出竞价者最优性或真实性结果。</p>
+    <h3 id="s2a">赞助搜索拍卖</h3>
+    <p>广义第二价格拍卖的各种形式是互联网广告位销售的主要方式。基础 GSP 向每个广告主征集一个数值出价，按出价降序排列，并依次把前 $k$ 名分配到广告位。每个中标者支付排序中下一位的出价；最后一位则支付最低价。按点击 GSP 只在广告被点击时收费；按展示 GSP 则在每次展示时收费。</p>
+    <p>已有研究指出，尽管按点击 GSP 对“利润最大化”竞价者并不真实，但在关于不同位置点击概率结构的一些假设下，它存在有效率的纳什均衡，而且所得价格等于 VCG 价格 [11,2]。文献 [3] 提出允许竞价者指定最低可接受位置的 GSP 变体，也存在等价于适当定义的 VCG 拍卖的纳什均衡。Even-Dar 等 [12] 表明，即使最低价因竞价者而异，GSP 的纳什均衡仍存在，但该均衡不再对应自然定义的 VCG 结果。</p>
+    <p>GSP 在实践中运作良好的原因之一，是多数场景下竞价者一致认为高位优于低位。随着网页布局日益复杂、广告主更加成熟，该假设可能越来越不成立。Google 的 Position Preference 等功能允许广告主只对指定的一段位置竞价，正是为了缓解这个问题。</p>
+    <p>一般 VCG 机制来自 Vickrey [26]、Clarke [7] 和 Groves [16] 的工作；其在赞助搜索中的应用可参见 [1,2]。VCG 非常自然，对利润最大化竞价者是真实的，但它与 GSP 差异明显，竞价者可能难以解释自己被收取的价格。</p>
+    <p>第 3 节描述带最高价和最低价的指派模型并陈述主要结果；第 4 节给出寻找竞价者最优稳定匹配的算法；第 5.1 节和第 6 节概述证明，细节置于附录 A、B；附录 C.2 讨论现有搜索广告拍卖机制如何纳入本文模型。</p>
+
+    <h2 id="s3">3 带最高价和最低价的指派模型</h2>
+    <p>本文称为“最大值模型”（max-value model）的模型，由竞价者集合 $I=\{1,2,\ldots,n\}$ 和物品集合 $J=\{1,2,\ldots,k\}$ 构成。$i$ 表示竞价者，$j$ 表示物品。竞价者 $i$ 对广告位 $j$ 有价值 $v_{i,j}$，表示该广告位对她值多少；还有最高价 $m_{i,j}$，表示她有能力且愿意为该位支付的上限。卖方还可为每个物品 $j$ 对每个竞价者设定保留价或最低价 $r_{i,j}$。</p>
+    <p>为简化起见，假设竞价者预先知道最低价。对每个 $i,j$，假设 $r_{i,j}\ge0$、$v_{i,j}\ge0$、$m_{i,j}\le v_{i,j}$。若竞价者 $i$ 对广告位 $j$ 感兴趣，她指定 $m_{i,j}\ge r_{i,j}$；若不感兴趣，则指定负的 $m_{i,j}$。用 $v,m,r$ 表示对应的 $n\times k$ 矩阵，三元组 $(v,m,r)$ 称为一个拍卖实例，简称拍卖。最高价和价值之所以可能不同，可类比买房：房子对你的价值可能高于银行愿意借给你的金额；同时，要表达 GSP，也必须允许二者分开。</p>
+    <h3 id="s3stable">稳定匹配</h3>
+    <div class="definition"><span class="label">定义 1（匹配）。</span>匹配是三元组 $(u,p,\mu)$。其中 $u=(u_1,\ldots,u_n)$ 是非负效用向量，$p=(p_1,\ldots,p_k)$ 是非负价格向量，$\mu\subseteq I\times J$ 是竞价者-广告位对的集合，每个广告位和竞价者至多出现一次。若 $(i,j)\in\mu$，称竞价者 $i$ 与广告位 $j$ 匹配；$\mu(i)$ 表示与 $i$ 匹配的广告位，$\mu(j)$ 表示与 $j$ 匹配的竞价者。未出现在任何配对中的竞价者或广告位称为未匹配。</div>
+    <div class="definition"><span class="label">定义 2（可行匹配）。</span>若对每个 $(i,j)\in\mu$，
+      <div class="formula">$$p_j\in[r_{i,j},m_{i,j}], \tag{1}$$ $$u_i+p_j=v_{i,j}, \tag{2}$$</div>
+      且每个未匹配竞价者的 $u_i=0$、每个未匹配广告位的 $p_j=0$，则 $(u,p,\mu)$ 对拍卖 $(v,m,r)$ 是可行的。
+    </div>
+    <div class="definition"><span class="label">定义 3（稳定匹配）。</span>若对每个 $(i,j)\in I\times J$，下列不等式至少有一个成立，则匹配对拍卖 $(v,m,r)$ 稳定：
+      <div class="formula">$$u_i+p_j\ge v_{i,j}, \tag{3}$$ $$p_j\ge m_{i,j}, \tag{4}$$ $$u_i+r_{i,j}\ge v_{i,j}. \tag{5}$$</div>
+      三个不等式都不满足的竞价者-广告位对称为“阻塞对”。若竞价者对某广告位不感兴趣，(4) 自动成立。
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 620 300" role="img" aria-label="稳定匹配的几何解释"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#d2d8d1" stroke-width="2"/></pattern></defs><line x1="70" y1="250" x2="580" y2="250" stroke="#24302d"/><line x1="70" y1="250" x2="70" y2="35" stroke="#24302d"/><path d="M165 250V155H380V80H510V250Z" fill="url(#h)" stroke="#9b4e32"/><circle cx="440" cy="55" r="5" fill="#365b4c"/><text x="447" y="58" font-size="14">(pⱼ, uᵢ)</text><text x="545" y="275" font-size="14">pⱼ（价格）</text><text x="8" y="30" font-size="14">uᵢ（效用）</text><text x="145" y="272" font-size="13">rᵢⱼ</text><text x="365" y="272" font-size="13">mᵢⱼ</text><text x="76" y="72" font-size="13">vᵢⱼ-rᵢⱼ</text><text x="76" y="150" font-size="13">vᵢⱼ-mᵢⱼ</text></svg>
+      <figcaption>图 1：对每个竞价者 $i$ 和广告位 $j$，当点 $(p_j,u_i)$ 位于灰色区域之外时，匹配稳定。</figcaption>
+    </figure>
+    <p>可行匹配不一定稳定，稳定匹配也不一定可行。本文关注同时可行、稳定并且对竞价者最优的匹配。</p>
+    <div class="definition"><span class="label">定义 4（竞价者最优性）。</span>若稳定可行匹配 $(u^*,p^*,\mu^*)$ 满足：对每个稳定可行匹配 $(u,p,\mu)$ 及每个竞价者 $i\in I$，均有 $u_i^*\ge u_i$，则它是竞价者最优的。</div>
+    <h3 id="s3pref">竞价者偏好</h3>
+    <p>为了研究战略行为，需要刻画竞价者偏好。只要被分配的广告位（若有）和支付相同，就假设竞价者对不同结果无差异。竞价者 $i$ 以价格 $p$ 获得广告位 $j$ 时：若 $p\le m_{i,j}$，收益为 $v_{i,j}-p$；若 $p>m_{i,j}$，收益为 $-1$。这个关于价格的收益函数在 $p=m_{i,j}$ 处不连续。未匹配且支付为零时，收益为零。</p>
+    <p>在广告位 $j_1$、价格 $q_1\le m_{i,j_1}$ 与广告位 $j_2$、价格 $p_2\le m_{i,j_2}$ 之间，竞价者选择收益更高者；收益相同时无差异。她宁愿不匹配，也不愿以超过最高价的价格获得广告位；收益为零的匹配与不匹配之间无差异。偏好能由最高价向量和价值向量描述的竞价者称为“最大值竞价者”。</p>
+    <p><strong>利润最大化竞价者</strong>只关心从各位置获得的价值，最大化所得物品价值减去支付。可令 $m_{i,j}=v_{i,j}$，使最高价不起额外作用。<strong>最高价竞价者</strong>由其愿付上限 $m_i$ 参数化；在价格不超过 $m_i$ 的广告位中，她希望获得编号最小、即位置最高的一个。竞价者类型、它们与拍卖机制的关系，以及按展示和按点击收费的差异，详见附录。</p>
+    <h3 id="s31">3.1 本文结果</h3>
+    <p>由 [13] 的结果，本文模型中的每个拍卖实例都有稳定匹配。本文进一步证明它也有竞价者最优匹配，并给出寻找算法。</p>
+    <div class="theorem"><span class="label">定理 5。</span>若拍卖 $(v,m,r)$ 处于“一般位置”，则它具有唯一的竞价者最优稳定匹配，并可在 $O(nk^3)$ 时间内找到。一般位置的精确定义见定义 13。本质上，任意拍卖都能通过任意小的符号扰动进入一般位置；实践中可用一致的平局打破规则消除该假设。</div>
+    <p>考虑把 $k$ 个物品拍卖给 $n$ 个竞价者的机制：拍卖人先为每个竞价者-物品对设定任意最低价 $r_{i,j}$；再向竞价者 $i$ 征集最高价向量 $m_i=(m_{i,1},\ldots,m_{i,k})$ 和价值向量 $v_i=(v_{i,1},\ldots,v_{i,k})$；最后计算拍卖实例 $(m,v,r)$ 的竞价者最优稳定匹配 $(u^*,p^*,\mu^*)$，把 $j=\mu^*(i)$ 分给竞价者 $i$ 并收取 $p_j^*$，未匹配则收零。称其为<strong>稳定匹配机制</strong>。</p>
+    <div class="theorem"><span class="label">定理 6（真实性）。</span>在稳定匹配机制中，只要竞价者 $i$ 的偏好能够由最大值模型表达，提交真实的 $v_i$ 与 $m_i$ 就是她的一个弱占优策略。</div>
+
+    <h2 id="s4">4 计算竞价者最优匹配的算法</h2>
+    <p>下面描述算法 <strong>STABLE MATCH</strong>，它为给定拍卖实例 $(v,m,r)$ 计算一个可行稳定匹配。第 5 节将证明：若实例处于一般位置，该匹配还是竞价者最优的。</p>
+    <p>STABLE MATCH 扩展了二分图最大权匹配的匈牙利方法 [27,18]。匈牙利方法是原始-对偶算法：从空匹配开始，反复用最大权增广路扩大匹配。本文算法方式相同，但额外处理价格到达最低价和最高价的事件。</p>
+    <p>算法从空匹配 $(u^{(0)},p^{(0)},\mu^{(0)})$ 开始：每个竞价者 $i$ 的效用 $u_i^{(0)}=B$，其中 $B>\max\{v_{i,j}\}$；每个广告位价格 $p_j^{(0)}=0$；$\mu^{(0)}=\varnothing$。每轮寻找一条增广路，把当前匹配更新为下一匹配；不能再更新时输出最后结果。</p>
+    <div class="definition"><span class="label">定义 7（更新图）。</span>给定拍卖与匹配 $(u,p,\mu)$，更新图是一个有向带权二分多重图，两侧为 $I$ 与 $J\cup\{j_0\}$，其中 $j_0$ 是虚拟广告位。对每个 $i,j$ 包含以下五类边：
+      <ul><li><strong>前向边</strong> $i\to j$，权重 $u_i+p_j-v_{i,j}$，条件为 $p_j\in[r_{i,j},m_{i,j})$；</li><li><strong>后向边</strong> $j\to i$，权重 $v_{i,j}-u_i-p_j$，条件为 $(i,j)\in\mu$；</li><li><strong>保留价边</strong> $i\to j$，权重 $u_i+r_{i,j}-v_{i,j}$，条件为 $u_i+r_{i,j}>v_{i,j}$ 且 $m_{i,j}>r_{i,j}$；</li><li><strong>最高价边</strong> $i\to j$，权重 $u_i+m_{i,j}-v_{i,j}$，条件为 $u_i+m_{i,j}>v_{i,j}$ 且 $m_{i,j}>r_{i,j}$；</li><li><strong>终止边</strong> $i\to j_0$，权重 $u_i$，条件为 $u_i>0$。</li></ul>
+      更新图中的交替路从一个效用为正的未匹配竞价者 $i_0$ 出发，交替经过前向与后向边，最后以保留价边、最高价边或终止边结束。路径中顶点互异，但最后一个顶点可以再次出现。路径权重 $w(P)$ 为边权之和。
+    </div>
+    <div class="algorithm"><span class="label">STABLE MATCH 的一轮迭代。</span>
+      <ol><li>若不存在交替路，停止并输出当前匹配；否则取更新图 $G^{(t)}$ 中最小权重交替路 $P=(i_0,j_1,i_1,\ldots,j_\ell,i_\ell,j_{\ell+1})$。</li><li>令 $d^{(t)}(i_0,y)$ 为从 $i_0$ 到顶点 $y$、只使用前向和后向边的最短路长度；不可达时为 $\infty$。</li><li>更新竞价者效用：<div class="formula">$$u_i^{(t+1)}=u_i^{(t)}-\max\{w^{(t)}(P)-d^{(t)}(i_0,i),0\}. \tag{6}$$</div></li><li>先更新广告位价格：<div class="formula">$$p_j^{(t+)}=p_j^{(t)}+\max\{w^{(t)}(P)-d^{(t)}(i_0,j),0\}. \tag{7}$$</div>通常令 $p_j^{(t+1)}=p_j^{(t+)}$；若 $P$ 最后一条边是保留价边，则把最后广告位价格设为 $\max(p_{j_{\ell+1}}^{(t+)},r_{i_\ell,j_{\ell+1}})$。</li><li>沿交替路 $P$ 更新分配 $\mu^{(t)}$，得到 $\mu^{(t+1)}$。</li></ol>
+    </div>
+    <p>算法保持两个不变量：(A1) $(u^{(t)},p^{(t)},\mu^{(t)})$ 始终稳定；(A2) 每个已匹配对都满足 (1)、(2)。因此前向边非负，否则会形成阻塞对；后向边由 (A2) 权重为零；其余三类边依定义也非负。</p>
+    <div class="lemma"><span class="label">引理 8。</span>每个更新图 $G^{(t)}$ 中所有边的权重都非负。</div>
+    <p>非负权图可以用 Dijkstra 算法求单源最短路。任意时刻从源点可达的顶点不超过 $2k$ 个，所以最短交替路和距离可在 $O(k^2)$ 时间内得到。</p>
+    <h3 id="s4assign">分配更新的三种情形</h3>
+    <div class="case"><p><strong>情形 1：以终止边结束。</strong>沿整条 $P$ 翻转匹配边与非匹配边。$i_\ell$ 最终未匹配；对 $x=0,\ldots,\ell-1$，令 $i_x$ 与 $j_{x+1}$ 匹配。</p>
+    <p><strong>情形 2：以最高价边结束。</strong>(a) 若 $j_{\ell+1}=j_\ell$，说明 $i_\ell$ 当前广告位的价格达到其最高价，沿 $P$ 翻转，留下 $i_\ell$ 未匹配；(b) 否则最高价在非匹配边上达到，保持匹配不变。</p>
+    <p><strong>情形 3：以保留价边结束。</strong>(a) 若 $j_{\ell+1}$ 未匹配，沿路径匹配 $i_x$ 与 $j_{x+1}$，匹配规模增加；(b) 若它已匹配且 $r_{i_\ell,j_{\ell+1}}\le p_{j_{\ell+1}}^{(t+)}$，匹配不变；(c) 若它已与 $i_{\ell+1}$ 匹配且保留价更高，若 $P$ 不重复访问最后广告位，则解除 $i_{\ell+1}$ 并沿 $P$ 翻转；若最后广告位曾作为某个 $j_d$ 出现，则路径末端形成至少含两个竞价者和两个广告位的环，只沿该环翻转，其余路径不动。</p></div>
+
+    <h2 id="s5">5 分析</h2>
+    <p>本节证明：对处于一般位置的任意拍卖实例，STABLE MATCH 都计算出竞价者最优稳定匹配。前述 (A1)、(A2) 足以说明最终匹配稳定且可行，其证明和其他不变量见附录 A.1。</p>
+    <div class="lemma"><span class="label">引理 9。</span>STABLE MATCH 计算出的 $(u^{(T)},p^{(T)},\mu^{(T)})$ 可行且稳定。<br><strong>证明。</strong>稳定性直接来自 (A1)。可行性来自 (A2)，以及算法结束时不存在交替路，从而每个未匹配竞价者的 $u_i^{(T)}=0$。□</div>
+    <p>引理 10（证明见附录 A.2）把迭代次数限制为 $O(nk)$。每轮可在 $O(k^2)$ 时间内实现，因此总运行时间是 $O(nk^3)$。</p>
+    <div class="lemma"><span class="label">引理 10。</span>STABLE MATCH 至多经过 $n(2k+1)$ 轮迭代后结束。</div>
+    <h3 id="s51">5.1 竞价者最优性</h3>
+    <p>算法输出始终稳定且可行，但未必总是竞价者最优，因为竞价者最优匹配有时根本不存在。</p>
+    <div class="example"><span class="label">例 11。</span>只有一个广告位、两个竞价者且两者最高出价相同。存在两个稳定匹配，每个匹配都把广告位以最高价分给其中一人。两个竞价者各自偏好不同的匹配，因此不存在双方都偏好的匹配。这是最高出价相同导致的退化情形；除这类退化外，竞价者最优匹配总是存在，且算法能找到它。</div>
+    <div class="definition"><span class="label">定义 12（拍卖图）。</span>拍卖 $(v,m,r)$ 的拍卖图是有向带权二分多重图，两侧为 $I$ 与 $J\cup\{j_0\}$。每个 $i,j$ 有五类边：权重 $-v_{i,j}$ 的前向边 $i\to j$；权重 $v_{i,j}$ 的后向边 $j\to i$；权重 $r_{i,j}-v_{i,j}$ 的保留价边；权重 $m_{i,j}-v_{i,j}$ 的最高价边；以及权重 0 的终止边 $i\to j_0$。</div>
+    <div class="definition"><span class="label">定义 13（一般位置）。</span>若对每个竞价者 $i$，从 $i$ 出发、交替经过前向与后向边，并以不同的保留价边、最高价边或终止边结束的任意两条交替游走，其权重都不相同，则拍卖处于一般位置。任意实例均可通过符号扰动进入一般位置；实现中可按游走最后一条边的身份以字典序打破平局。</div>
+    <div class="lemma"><span class="label">引理 14。</span>设 $(v,m,r)$ 处于一般位置，$(u',p',\mu')$ 是任意可行稳定匹配，则 STABLE MATCH 的每一轮 $t$ 都有：对所有 $i$，$u'_i\le u_i^{(t)}$；对所有 $j$，$p'_j\ge p_j^{(t)}$。证明见附录 A.3。</div>
+    <div class="theorem"><span class="label">定理 5 的证明。</span>对一般位置实例运行算法，由引理 9，输出 $(u^*,p^*,\mu^*)$ 稳定且可行。将引理 14 应用于最后一轮可知，每个竞价者都弱偏好它而不是任何其他稳定匹配，所以它是竞价者最优的。运行时间由引理 10 得出。□</div>
+
+    <h2 id="s6">6 激励相容性</h2>
+    <p>本节证明定理 6。在许多环境下，计算男性最优稳定匹配的机制都已被证明具有真实性：无支付的基础稳定匹配见 [20]，连续效用情形见 [8]。本文对最大值模型的证明沿用相同总体结构。</p>
+    <p>首先证明，不存在一个可行匹配能让每个竞价者都比在竞价者最优匹配中更好。即使一个或一组参与者成功谎报偏好，机制输出对真实偏好仍是可行匹配；该性质称为竞价者最优匹配的弱帕累托最优性。</p>
+    <div class="lemma"><span class="label">引理 15（帕累托最优性）。</span>设一般位置拍卖 $(v,m,r)$ 的竞价者最优匹配为 $(u^*,p^*,\mu^*)$。对任何可行匹配 $(u,p,\mu)$，至少存在一个竞价者 $i$ 使 $u_i\le u_i^*$。</div>
+    <p>其次证明，每个可行匹配要么稳定，要么存在一个阻塞竞价者-广告位对，其中涉及的竞价者在该匹配中并不比在竞价者最优匹配中更好。下述引理的不同版本见 [15,10,23]；无货币模型中的原始陈述归功于 J. S. Hwang。</p>
+    <div class="lemma"><span class="label">引理 16（Hwang 引理）。</span>令 $(u,p,\mu)$ 对一般位置拍卖 $(v,m,r)$ 可行，$(u^*,p^*,\mu^*)$ 为其竞价者最优匹配，并令 $I^+=\{i\in I\mid u_i>u_i^*\}$。若 $I^+$ 非空，则存在阻塞对 $(i,j)\in(I-I^+)\times J$。</div>
+    <p>引理 15、16 的证明见附录 B。定理 6 由引理 16 直接推出；事实上还能得到更强结论。</p>
+    <div class="theorem"><span class="label">定理 17。</span>任何竞价者或竞价者联盟都无法操纵出价，使联盟中的每个竞价者都从中严格获益。</div>
+    <div class="theorem"><span class="label">证明。</span>反设联盟 $I^+$ 可通过虚假出价获益。令 $(v,m,r)$ 表示所有真实偏好，$(v',m',r)$ 表示虚假出价；仅 $I^+$ 内竞价者的 $v_i,m_i$ 可能不同。令 $(u,p,\mu)$ 为虚假拍卖的竞价者最优稳定匹配。它对真实拍卖必然可行：联盟外约束相同；联盟内若 $(i,j)\in\mu$，还需验证 $p_j\le m_{i,j}$，而真实竞价者最优匹配尊重最高价，任何尊重最高价的结果都优于不尊重它的结果。既然 $(u,p,\mu)$ 可行，可用引理 16 得到某个 $i\notin I^+$ 与广告位 $j$ 构成真实拍卖的阻塞对。但联盟外竞价者的报告未变，而 $(u,p,\mu)$ 对虚假拍卖稳定，矛盾。□</div>
+
+    <h2 id="s7">7 结论</h2>
+    <p>本文成功把稳定匹配理论应用到赞助搜索拍卖，但仍留下若干开放问题。</p>
+    <p>Fujishige 和 Tamura [13] 提出工人可与多家企业合作、企业也可雇用多名工人的一般模型，本文模型是其特例。值得研究的是：工人最优和企业最优均衡是否存在、在什么条件下存在，以及本文的策略无关性结果能否推广到该一般模型。</p>
+    <p>最大值模型假设存在恒定“汇率”：竞价者支付一美元，卖方就认为收到一美元，与竞价者和物品身份无关。若支付以点击或购买等事件为条件，即使双方同意每次点击价格，由于对点击概率的估计不同，卖方估计的总收入也可能不等于买方估计的总成本。这提示我们在公式 (2)、(5) 中加入汇率。在带汇率的模型里，稳定匹配是否存在尚不清楚，更不用说竞价者最优匹配是否存在或如何高效寻找。</p>
+    <p>本文模型中竞价者最优匹配的存在性，也明显关系到在各种竞价者估值和偏好假设下，GSP 拍卖中纳什均衡的存在性。例如，能否利用竞价者最优匹配必然存在这一结果，重新推导并推广 [12] 的结论？</p>
+    <p><strong>致谢：</strong>感谢 Hal Varian、Adam Juda 和匿名审稿人提供有益评论与文献线索。</p>
+
+    <h2 id="refs">参考文献</h2>
+    <ol class="refs">
+      <li>Gagan Aggarwal.《网络化世界中的隐私保护与广告》. 斯坦福大学博士论文, 2005.</li><li>Gagan Aggarwal, Ashish Goel, Rajeev Motwani.《搜索关键词定价的真实拍卖》. ACM 电子商务会议, 1–7, 2006.</li><li>Gagan Aggarwal, S. Muthukrishnan, Jon Feldman.《竞价到顶部：VCG 与基于位置拍卖的均衡》. WAOA, 2006.</li><li>Ahmet Alkan.《匹配均衡的存在性与计算》. European Journal of Political Economy 5(2-3):285–296, 1989.</li><li>Ahmet Alkan, David Gale.《匹配博弈的核》. Games and Economic Behavior 2(3):203–212, 1990.</li><li>Sushil Bikhchandani, Joseph M. Ostroy.《从指派模型到组合拍卖》. 收录于 Combinatorial Auctions, MIT Press, 2006.</li><li>Edward H. Clarke.《公共物品的多部分定价》. Public Choice 11(1):17–33, 1971.</li><li>G. Demange, D. Gale.《双边匹配市场的策略结构》. Econometrica 53(4):873–888, 1985.</li><li>Gabrielle Demange, David Gale, Marilda Sotomayor.《多物品拍卖》. Journal of Political Economy 94(4):863–872, 1986.</li><li>Gabrielle Demange, David Gale, Marilda Sotomayor.《关于稳定匹配问题的进一步说明》. Discrete Applied Mathematics 16:217–222, 1987.</li><li>Benjamin Edelman, Michael Ostrovsky, Michael Schwarz.《互联网广告与广义第二价格拍卖：出售价值数十亿美元的关键词》. American Economic Review 97(1):242–259, 2007.</li><li>Eyal Even-Dar, Jon Feldman, Yishay Mansour, S. Muthukrishnan.《最低价对位置拍卖的影响》. 未出版手稿, 2008.</li><li>Satoru Fujishige, Akihisa Tamura.《可能具有有界边支付的双边离散凹市场：离散凸分析方法》. Mathematics of Operations Research 32(1):136–155, 2007.</li><li>David Gale, Lloyd S. Shapley.《大学录取与婚姻稳定性》. American Mathematical Monthly 69(1):9–15, 1962.</li><li>David Gale, Marilda Sotomayor.《关于稳定婚姻问题的若干评论》. Discrete Applied Mathematics 11:223–232, 1985.</li><li>Theodore Groves.《团队中的激励》. Econometrica 41(4):617–631, 1973.</li><li>J. A. S. Kelso, V. P. Crawford.《工作匹配、联盟形成与总替代》. Econometrica 50:1483–1504, 1982.</li><li>Harold W. Kuhn.《指派问题的匈牙利方法》. Naval Logistics Quarterly 2:83–97, 1955.</li><li>Herman B. Leonard.《个人到职位指派中的真实偏好征集》. Journal of Political Economy 91:461–479, 1983.</li><li>Noam Nisan, Tim Roughgarden, Eva Tardos, Vijay V. Vazirani（编）.《算法博弈论》. Cambridge University Press, 2007.</li><li>M. Quinzii.《不可分性条件下的核与竞争均衡》. International Journal of Game Theory 13(1):41–60, 1984.</li><li>Alvin E. Roth.《匹配经济学：稳定性与激励》. Mathematics of Operations Research 7(4):617–628, 1982.</li><li>Alvin E. Roth, Marilda A. Oliveira Sotomayor.《双边匹配：博弈论建模与分析研究》. Cambridge University Press, 1990.</li><li>Lloyd S. Shapley, Martin Shubik.《指派博弈 I：核》. International Journal of Game Theory 1(1):111–130, 1971.</li><li>Hal R. Varian.《位置拍卖》. International Journal of Industrial Organization, 2006.</li><li>William Vickrey.《反投机、拍卖与竞争性密封投标》. Journal of Finance 16(1):8–37, 1961.</li><li>Wikipedia. Hungarian algorithm（匈牙利算法）.</li>
+    </ol>
+
+    <h2 id="appa">附录 A：STABLE MATCH 分析</h2>
+    <p>本附录给出第 5.1 节陈述的证明。</p>
+    <h3 id="appa1">A.1 不变量</h3>
+    <p>除第 4 节的 (A1)、(A2) 外，算法全程还保持：</p>
+    <ul><li><strong>(A3)</strong> 每个未匹配广告位的价格为零。</li><li><strong>(B1)</strong> 若竞价者 $i$ 对 $j$ 感兴趣且 $u_i^{(t)}+m_{i,j}=v_{i,j}$，则 $(i,j)\notin\mu^{(t)}$。</li><li><strong>(B2)</strong> 若 $i$ 对 $j$ 感兴趣且 $u_i^{(t)}+r_{i,j}=v_{i,j}$，则 $(i,j)\in\mu^{(t)}$ 或 $p_j^{(t)}\ge r_{i,j}$。</li></ul>
+    <p>五个不变量均对 $t$ 归纳证明。(B1)、(B2) 是技术性的，本文版本省略其证明；归纳步用它们证明前三个不变量，且二者都依赖一般位置假设。</p>
+    <h4>不变量证明</h4>
+    <p>基础情形 $t=0$ 易验：$u_i^{(0)}=B$、$p_j^{(0)}=0$，所以 (3) 成立，(A1) 成立；(A2)、(A3) 平凡成立。</p>
+    <p>先证 (A3)。价格不下降。$\mu^{(t)}$ 中已匹配广告位在下一轮仍匹配，至多新增一个匹配。其余广告位无法从 $i_0$ 到达：它们价格为零，而一般位置保证 $r_{i,j}>0$，所以没有通向它们的前向边；故价格仍为零。</p>
+    <p>再证 (A1)。对任意 $(i,j)$ 分三种情形。若 $p_j^{(t)}\in[r_{i,j},m_{i,j})$，归纳假设给出 $u_i^{(t)}+p_j^{(t)}\ge v_{i,j}$。若 $d(i_0,i)\ge w(P)$，效用不变、价格不降，(3) 仍成立；否则利用前向边的最短路关系</p>
+    <div class="formula">$$d(i_0,j)\le d(i_0,i)+u_i^{(t)}+p_j^{(t)}-v_{i,j} \tag{10}$$</div>
+    <p>与更新式 (6)、(7) 相加减，同样得到 (3)。若 $p_j^{(t)}\ge m_{i,j}$，价格不降使 (4) 保持成立；竞价者不感兴趣也属于此情形。若 $p_j^{(t)}\lt r_{i,j}$ 且 $i$ 感兴趣，则旧匹配稳定使 (5) 成立。效用若不更新则结论直接成立；否则由 (A2)、(B2) 得到严格的 $u_i^{(t)}+r_{i,j}>v_{i,j}$，因此存在保留价边，且</p>
+    <div class="formula">$$w(P)\le d(i_0,i)+u_i^{(t)}+r_{i,j}-v_{i,j}. \tag{12}$$</div>
+    <p>与效用更新式相减即得新效用仍满足 (5)。所以新匹配稳定。</p>
+    <p>接着证明 $(u^{(t+1)},p^{(t+)},\mu^{(t)})$ 满足 (A2)。对旧匹配边 $(i,j)$，更新图存在零权后向边，所以 $d(i_0,i)=d(i_0,j)$，效用减少量与价格增加量相同，$u_i+p_j=v_{i,j}$ 保持不变。若顶点未在更新范围内，价格区间也不变；否则由于存在最高价边，有</p>
+    <div class="formula">$$w(P)\le d(i_0,i)+u_i^{(t)}+m_{i,j}-v_{i,j}, \tag{15}$$</div>
+    <p>结合价格更新可得 $p_j^{(t+)}\le m_{i,j}$，而 $p_j^{(t+)}\ge p_j^{(t)}\ge r_{i,j}$。</p>
+    <p>最后验证新加入的匹配边。若 $(i,j)=(i_x,j_{x+1})$ 且 $x\lt\ell$，它是最短路径上的前向边，故</p>
+    <div class="formula">$$d(i_0,j)=d(i_0,i)+u_i^{(t)}+p_j^{(t)}-v_{i,j}. \tag{16}$$</div>
+    <p>将其与效用、价格更新式结合得到 $u_i^{(t+1)}+p_j^{(t+1)}=v_{i,j}$；再用对应最高价边证明价格不超过 $m_{i,j}$，同时不低于 $r_{i,j}$。若 $x=\ell$，新边只能是保留价边；同样论证给出 $p_j^{(t+)}\le r_{i,j}$，算法把最终价设为 $r_{i,j}$，并由该边权等式推出价值平衡式。故 (A2) 成立。</p>
+
+    <h3 id="appa2">A.2 引理 10 的证明</h3>
+    <p>初始更新图至多有 $nk$ 条保留价边、$nk$ 条最高价边和 $n$ 条终止边。每轮至少永久删除一条边：路径最后一条边在下一更新图中不再出现。若是终止边，更新后对应效用恰为 0；若是最高价边，更新后 $u_i+m_{i,j}=v_{i,j}$；若是保留价边，更新后 $u_i+r_{i,j}=v_{i,j}$。算法中效用从不增加、价格从不减少，所以该末边之后也不会重新出现。因此最多迭代 $n(2k+1)$ 次。□</p>
+
+    <h3 id="appa3">A.3 引理 14 的证明</h3>
+    <p>不失一般性，可假设 $(u',p',\mu')$ 中没有匹配对满足 $p'_j=m_{i,j}$；若有，可依一般位置假设略降某些物品价格并略升某些竞价者效用，使不等式严格。</p>
+    <p>对 $t$ 归纳。$t=0$ 时，可行性给出 $p'_j\ge0$、$u'_i\le B$。归纳假设 $u^{(t)}\ge u'$、$p^{(t)}\le p'$。先证明命题 18：</p>
+    <div class="lemma"><span class="label">命题 18。</span>$u^{(t+1)}\ge u'$ 且 $p^{(t+)}\le p'$。</div>
+    <p>把更新连续化：定义 $u_i(x)=u_i^{(t)}-\max\{x-d(i_0,i),0\}$ 与 $p_j(x)=p_j^{(t)}+\max\{x-d(i_0,j),0\}$。显然 $u^{(t+1)}=u(w(P))$、$p^{(t+)}=p(w(P))$。反设某个最小 $y\in[0,w(P)]$ 首次导致 $u_i(y)\lt u'_i$ 或 $p_j(y)>p'_j$。在临界点仍有 $u(y)\ge u'$、$p(y)\le p'$ 且 $y\lt w(P)$。令</p>
+    <div class="formula">$$I'=\{i\mid u_i(y)=u'_i,\ d(i_0,i)\le y\},\qquad J'=\{j\mid p_j(y)=p'_j,\ d(i_0,j)\le y\}.$$</div>
+    <div class="lemma"><span class="label">断言 19。</span>每个 $j\in J'$ 在 $\mu^{(t)}$ 中都与某个 $i\in I'$ 匹配。<br><strong>证明。</strong>若 $j$ 未匹配，则其距离为 $w(P)$ 或 $\infty$，与 $y$ 的选择和 $j\in J'$ 矛盾。若与 $i$ 匹配，则零权后向边给出两者距离相等、$u_i(y)+p_j(y)=v_{i,j}$。由 (A2)、(B1) 可知旧价格位于 $[r_{i,j},m_{i,j})$，存在最高价边，故 $p'_j=p_j(y)\lt p_j^{(t+)}\le m_{i,j}$。$(u',p',\mu')$ 稳定使 $u'_i+p'_j\ge v_{i,j}$，而临界性给出 $u_i(y)\ge u'_i$，于是相等且 $i\in I'$。□</div>
+    <div class="lemma"><span class="label">断言 20。</span>每个 $i\in I'$ 在 $\mu'$ 中都与某个 $j\in J'$ 匹配。<br><strong>证明。</strong>终止边意味着 $w(P)\le d(i_0,i)+u_i^{(t)}$，而 $y\lt w(P)$，故 $u'_i=u_i(y)>0$，所以 $i$ 在 $\mu'$ 中与某个 $j$ 匹配。可行性以及开头的严格化假设确保有从 $i$ 到 $j$ 的前向边。利用前向边的距离上界、连续更新式以及 $u'_i+p'_j=v_{i,j}$，先得 $p_j(y)\ge p'_j$；结合 $p(y)\le p'$ 得等号。再由同样等式得到 $d(i_0,j)\le y$，所以 $j\in J'$。□</div>
+    <p>两个断言说明 $|I'|=|J'|$，且 $\mu^{(t)}$ 在两者之间给出双射，特别是 $i_0\notin I'$。取距离最小的 $j\in J'$，从 $i_0$ 到 $j$ 的最短前后向路径中，$j$ 的前驱竞价者 $i\notin I'$。于是 $u_i(y)\lt u'_i$。路径上的前向边又给出 $u_i(y)+p_j(y)=v_{i,j}$，因此 $u'_i+p'_j\lt v_{i,j}$；同时最高价边保证 $p'_j\lt m_{i,j}$，这与 $(u',p',\mu')$ 的稳定性矛盾。命题 18 得证。</p>
+    <p>还需从 $p^{(t+)}\le p'$ 推出 $p^{(t+1)}\le p'$。唯一差别出现在路径以保留价边 $(i,j)$ 结束且 $p_j^{(t+)}\lt r_{i,j}$ 时，需要证明 $r_{i,j}\le p'_j$。由于 $(u',p',\mu')$ 稳定，要么 $u'_i+p'_j\ge v_{i,j}$，结合 $u_i^{(t+1)}=v_{i,j}-r_{i,j}$ 与命题 18 即得结论；要么 $p'_j\ge m_{i,j}$，而保留价边存在意味着 $m_{i,j}>r_{i,j}$，结论仍成立。□</p>
+
+    <h2 id="appb">附录 B：激励相容性的证明</h2>
+    <h3>引理 15 的证明</h3>
+    <p>反设存在可行匹配 $(u,p,\mu)$，使所有竞价者都有 $u_i>u_i^*$。每人都必须在 $\mu$ 中匹配，因为 $u_i>u_i^*\ge0$。对 $j=\mu(i)$，由于 $(i,j)$ 不会阻塞竞价者最优匹配，必有 $p_j^*>p_j$。因此 $\mu$ 中存在的 $n$ 个正价广告位在 $\mu^*$ 中也都匹配。</p>
+    <p>一旦某广告位在 STABLE MATCH 中被匹配，它之后不会变回未匹配。最后一轮之前至多有 $n-1$ 个正价广告位。设第 $T-1$ 轮把匹配规模增至 $n$，$j$ 是最后匹配的广告位，$i'=\mu(j)$。令 $P$ 为该轮找到的最短交替路。若 $P$ 以保留价边 $(i,j)$ 结束，则 $i,j$ 在 $\mu$ 和 $\mu^*$ 中都以同一保留价匹配，与 $u_i>u_i^*$ 矛盾。</p>
+    <p>否则，可构造更短的交替路 $P'$：从 $i_0$ 沿最短路到 $i$，再接保留价边 $(i,j)$。由最后一轮更新式，$u_i^{(T-1)}-u_i^*=w(P)-d(i_0,i)$；保留价边长度 $s=u_i^{(T-1)}+r_{i,j}-v_{i,j}$，所以</p>
+    <div class="formula">$$w(P)-w(P')=v_{i,j}-r_{i,j}-u_i^*>0,$$</div>
+    <p>最后一个严格不等式来自 $u_i^*\lt u_i\le v_{i,j}-r_{i,j}$。这与 $P$ 最短矛盾。□</p>
+    <h3>引理 16 的证明</h3>
+    <p>不失一般性，假设不存在未匹配对 $(i,j)\notin\mu$ 满足 $u_i+r_{i,j}=v_{i,j}$；否则可按一般位置假设略降某些价格、略升某些效用使其严格，且 $I^+$ 只会扩大。用 $\mu(I^+)$、$\mu^*(I^+)$ 表示两匹配中分给 $I^+$ 的广告位集合。</p>
+    <div class="case"><p><strong>情形 1：$\mu(I^+)\ne\mu^*(I^+)$。</strong>每个 $I^+$ 中竞价者都在 $\mu$ 中匹配。取 $j\in\mu(I^+)\setminus\mu^*(I^+)$，令 $i=\mu(j)$。由一般位置、可行性、$u_i>u_i^*$ 及 $\mu^*$ 的稳定性，得 $p_j\lt p_j^*$。所以 $j$ 在 $\mu^*$ 中与某个 $i'\notin I^+$ 匹配，且 $u_{i'}\le u_{i'}^*$。再利用 $\mu^*$ 的可行性和开头的严格化假设，可逐一验证 $(i',j)$ 同时违反稳定性的 (3)、(4)、(5)，故它是所需阻塞对。</p>
+    <p><strong>情形 2：$\mu(I^+)=\mu^*(I^+)=J^+$。</strong>由 $u_i>u_i^*$ 和 $\mu^*$ 的稳定性，对所有 $j\in J^+$ 有 $p_j\lt p_j^*$。在竞价者 $I^+$、广告位 $J^+$ 上构造约化拍卖 $(v',m',r')$，把 $I\setminus I^+$ 中竞价者的影响吸收到新保留价：</p>
+    <div class="formula">$$r'_{i,j}=\max\left(r_{i,j},\max_{i'\in I'}\min(m_{i',j},v_{i',j}-u^*_{i'})\right),$$</div>
+    <p>其中 $I'=\{i'\in I\setminus I^+\mid u_{i'}^*\ge v_{i',j}-r_{i',j}\}$。令 $v'_{i,j}=v_{i,j}$、$m'_{i,j}=m_{i,j}$；若 $m_{i,j}\le r'_{i,j}$，则设 $m'_{i,j}=-1$。由一般位置以及每个 $u_i^*$ 都曾等于某条交替游走长度，约化拍卖仍处于一般位置。</p>
+    <p>把 $\mu$ 与 $\mu^*$ 限制到 $I^+,J^+$。若限制后的 $\mu$ 对约化拍卖不可行，必因某个 $j=\mu(i)$ 有 $p_j\lt r'_{i,j}$；这只能来自某个联盟外竞价者，而该人和 $j$ 构成原拍卖阻塞对。若它可行，则限制后的 $\mu^*$ 对约化拍卖可行、稳定且竞价者最优；由引理 15，存在 $i\in I^+$ 使 $u_i\le u_i^*$，与 $I^+$ 定义矛盾。□</p></div>
+
+    <h2 id="appc">附录 C：广告拍卖建模</h2>
+    <p>本节给出赞助搜索中常见拍卖机制的例子，说明如何用最大值模型表达，并给出可由该模型实现的新组合机制。</p>
+    <h3 id="appc1">C.1 现有机制</h3>
+    <h4>展示与点击之间的换算</h4>
+    <p>通常每次呈现搜索结果页都运行拍卖决定广告位置，但广告主只在用户点击时支付。若已知用户点击广告的概率 $ctr$，则两种模式可直接换算：每次点击支付 $p_c$，期望上等价于每次展示支付 $p_i=ctr\cdot p_c$。下文令 $ctr_{i,j}$ 表示广告 $i$ 放在位置 $j$ 时被点击的概率，并假定它不因同页竞争广告集合而变化。点击可分离假设认为 $ctr_{i,j}=q_i\alpha_j$，即广告主质量分 $q_i$ 与位置因子 $\alpha_j$ 的乘积，且通常 $\alpha_1\ge\alpha_2\ge\cdots\ge\alpha_k$。</p>
+    <h4>按展示 GSP</h4><p>每个广告主提交单一出价 $b_i$，表示每次展示的最高愿付额。拍卖人按出价降序排列，把前 $k$ 名依次分配到 $k$ 个广告位；第 $i$ 个中标者每次展示支付第 $i+1$ 个出价。</p>
+    <h4>按点击 GSP</h4><p>只在点击发生时收费，$b_i$ 表示每次点击最高愿付额。广告主仍按点击出价排序，中标者被点击时支付下一高出价。质量加权变体按 $q_ib_i$ 排序，第 $i$ 位点击时支付 $b_{i+1}q_{i+1}/q_i$。若点击概率依位置而变，则其期望展示成本还依赖位置，所以不查看竞争者出价便无法把点击出价直接换成展示出价。</p>
+    <h4>利润最大化竞价者的 VCG</h4><p>竞价者 $i$ 报告每次点击价值 $V_i$，拍卖人根据点击概率估计构造 $v_{i,j}=V_i\,ctr_{i,j}$，在竞价者-位置二分图中计算最大权匹配 $\mu^*$。若 $j=\mu^*(i)$，每次展示价格为</p><div class="formula">$$p_j=\sum_{k\in I\setminus\{i\}}\left(v_{k,\mu'(k)}-v_{k,\mu^*(k)}\right),$$</div><p>其中 $\mu'$ 是删除竞价者 $i$ 后的最大权匹配。按点击可收 $p_j/ctr_{i,j}$；只要能估计某一用户行动的概率，也可对其他行动做类似换算。</p>
+    <h4>三类竞价者</h4>
+    <p><strong>最高展示价竞价者：</strong>目标展示成本为 $b_i$，只要展示价格不超过它，就偏好更高位置；同一位置偏好低价。令所有 $m_{i,j}=b_i$，$v_{i,j}=M(k+1-j)$，其中足够大的 $M>b_i$。</p>
+    <p><strong>最高点击价竞价者：</strong>不愿每次点击支付超过 $b_i$。利用预测点击概率，令 $m_{i,j}=b_i\,ctr_{i,j}$，$v_{i,j}=M(k+1-j)$，其中 $M>b_i\max_j ctr_{i,j}$。</p>
+    <p><strong>利润最大化竞价者：</strong>选择最大化预期利润的位置和支付。若每次点击价值为 $V_i$，令 $v_{i,j}=m_{i,j}=V_i\,ctr_{i,j}$。</p>
+    <div class="theorem"><span class="label">定理 21。</span>按展示 GSP、按点击 GSP、VCG 拍卖的分配与支付结果，分别等于最高展示价竞价者、最高点击价竞价者、利润最大化竞价者集合的竞价者最优稳定匹配。</div>
+    <p><strong>证明。</strong>第 (3) 部分最早由 [19] 证明，关系也见 [23] 第 7 章和 [6]。这里只证第 (1) 部分；第 (2) 部分几乎相同，省略。设 $n>k$、保留价为零，按递减出价编号 $b_1>b_2>\cdots>b_n$。最大值模型编码为 $v_{i,j}=M(k-j+1)$、$m_{i,j}=b_i$。GSP 结果为 $\mu=\{(1,1),\ldots,(k,k)\}$，对 $1\le i\le k$，$u_i=M(k-i+1)-b_{i+1}$，其余效用为零；价格 $p_i=b_{i+1}$。按定义 2、3 易验其可行且稳定。</p>
+    <p>若可行匹配的分配不同于 $\mu$，必有某个 $i\le k$ 没有获得前 $i$ 个位置之一，并有某个 $j\le i$ 未匹配或分给 $i'>i$。可行性给出 $p_j=0$ 或 $p_j\le b_{i'}\lt b_i$；同时 $i$ 只获得更低位置 $j'>i$ 或未匹配，故 $u'_i\le M(k-j'+1)$。于是 $v_{i,j}-u'_i\ge M$，(3)、(5) 被违反；又因 $p'_j\lt b_i$，(4) 也被违反，所以 $(i,j)$ 阻塞。最后，在分配固定为 $\mu$ 的稳定匹配中必须有 $p_i\ge b_{i+1}$，否则 $(i+1,i)$ 阻塞；所以 GSP 价格最低，因而对竞价者最优。□</p>
+    <h4>最低价</h4><p>一些搜索引擎为每个广告设最低价 $r_i$，例如依据广告质量。在 GSP 中只有出价不低于保留价者能参加，按出价降序分配，每人支付自己的保留价与下一出价中的较大者。按展示时令 $r_{i,j}=r_i$，按点击时令 $r_{i,j}=r_i\,ctr_{i,j}$ 即可纳入最大值模型。本文模型还允许不同位置拥有不同保留价，例如优质位置更高；这在普通 GSP 中不易实现。</p>
+
+    <h3 id="appc2">C.2 新拍卖机制</h3>
+    <h4>具有任意位置偏好的 GSP</h4><p>广告主可能只希望广告出现在某些位置。[3] 允许指定感兴趣的位置前缀 $\{1,\ldots,\beta_i\}$；Google Position Preference 等工具允许指定任意区间 $[\alpha_i,\beta_i]$。在内容广告中，一页可能有多个广告区域，更丰富的位置偏好表达语言会对广告主有益，这些偏好可以直接由最大值模型表达。</p>
+    <h4>在 GSP 中混合按点击与按展示竞价者</h4><p>两种收费模式都被广泛使用，因而需要组合。对混合竞价者池直接计算稳定匹配即可。一个看似简单的替代方案却没有正确激励：若允许竞价者同时报告最高价 $b_i$ 和类型 $\tau_i\in\{I,C\}$，并直接按 $b_i$ 排序，展示型每次展示支付下一出价，点击型发生点击时支付下一出价，那么只要点击率低于 1，所有人都有强动机报告点击型。</p>
+    <p>即使引入乘数 $0\lt q_C\lt1$、$q_I=1$，并用有效出价 $b_i^{eff}=b_iq_{\tau_i}$ 排序，展示型每次展示支付下一有效出价、点击型每次点击支付 $b_{i+1}^{eff}/q_C$，也无法解决问题。令 $ctr_1>ctr_2$ 为前两个位置点击率，第一个位置由展示型获得、第二个由点击型获得，且还有一名正出价者。若 $q_C>ctr_2$，第二位可谎报类型并保持有效出价不变以降低总成本；若 $q_C\lt ctr_1$，第一位同样可通过谎报并调整出价降低成本。对任意 $q_C$ 都存在可获利的错误报告实例。</p>
+    <h4>多样化竞价者</h4><p>竞价者目标各异：有人习惯设每次点击或展示最高价；有人为品牌一致性只要页面顶部等特定位置；另一些人估计特定用户行动价值并最大化利润。每个人都可以用熟悉的语言表达目标。作者不知道此前有研究为如此多样的竞价者集合设计拍卖机制。</p>
+
+    <h2 id="appd">附录 D：格性质</h2>
+    <p>稳定婚姻模型和指派模型中的可行稳定结果集合都具有“格”的代数结构（见 [23] 第 3 章）。该结果也能推广到本文带最低价和最高价的指派模型。下述引理可用附录 A 的思想证明；证明较长且繁琐，原文省略。</p>
+    <div class="lemma"><span class="label">引理 22（格性质）。</span>设 $(v,m,r)$ 处于一般位置，$(u^A,p^A,\mu^A)$ 与 $(u^B,p^B,\mu^B)$ 是两个可行稳定匹配，则存在可行稳定匹配 $(u^C,p^C,\mu^C)$，使
+      <div class="formula">$$u_i^C=\max\{u_i^A,u_i^B\}\quad(i\in I),\qquad p_j^C=\min\{p_j^A,p_j^B\}\quad(j\in J),$$</div>
+      且存在可行稳定匹配 $(u^D,p^D,\mu^D)$，使
+      <div class="formula">$$u_i^D=\min\{u_i^A,u_i^B\}\quad(i\in I),\qquad p_j^D=\max\{p_j^A,p_j^B\}\quad(j\in J).$$</div>
+    </div>
+    <p>拍卖的可行稳定匹配集合 $\mathcal M$ 由 [13] 的结果非空。一般位置下，引理 22 说明 $\mathcal M$ 是格；它又是闭且有界的，因此必有最小与最大元素。这给出了竞价者最优稳定匹配存在性的另一种证明。</p>
+
+    <div class="pager"><span>译文依据用户提供的 arXiv:0807.1297v1 PDF</span><a href="#abstract">回到顶部 ↑</a></div>
+  </article></main>
+</div>
+<script>
+  const headings=[...document.querySelectorAll('article h2,article h3')];
+  headings.forEach((heading,index)=>{if(!heading.id)heading.id=`section-${index+1}`});
+  const nav=document.getElementById('nav');
+  nav.innerHTML=headings.map(h=>`<a class="${h.tagName==='H3'?'sub':''}" href="#${h.id}">${h.textContent}</a>`).join('');
+  document.getElementById('tocToggle').onclick=()=>document.getElementById('toc').classList.toggle('open');
+  nav.querySelectorAll('a').forEach(a=>a.onclick=()=>document.getElementById('toc').classList.remove('open'));
+  let ticking=false;function update(){const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max?scrollY/max*100:0)+'%';let current=headings[0];for(const h of headings){if(h.getBoundingClientRect().top<150)current=h;else break}nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current?.id));ticking=false}addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});update();
+</script>
+</body>
+</html>
