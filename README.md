@@ -17,3 +17,13 @@
 - **在线广告中的自动出价与拍卖综述**　从自动出价策略读到拍卖机制、市场均衡与效率问题。[中文译文 Markdown](./强化学习/autobidding-survey-zh-web/content/translation.md)
 
 Markdown 可在 GitHub 直接阅读。HTML 版可下载后用浏览器打开。
+
+## 用 Codex 翻译论文
+
+在 Codex 中打开本仓库，在对话里输入技能名和本地 PDF 路径。例如：
+
+```text
+用 $paper-translation 把「你的论文.pdf」翻译成中文
+```
+
+默认在原 PDF 同目录生成两个同名文件。`.md` 是译文源稿，`.html` 由源稿生成，用于浏览器阅读。参考文献条目和编号保留原文。可以在提示中指定目标语言、章节或输出目录。[查看技能说明](./.agents/skills/paper-translation/SKILL.md)
