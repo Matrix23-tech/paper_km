@@ -9,7 +9,7 @@
   <a href="#用-codex-翻译论文">用 Codex 翻译论文</a>
 </p>
 
-![深蓝背景上，多路候选信号穿过层叠的排序结构](./assets/paper-km-cover.png)
+![米白纸上的三张研究图，依次表现候选召回、多阶段排序和延迟转化](./assets/readme/paper-km-research-cover.webp)
 
 ## 阅读路线
 
