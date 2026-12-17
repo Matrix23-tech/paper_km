@@ -40,8 +40,8 @@ article p,article li{overflow-wrap:anywhere}
 .inline-math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;scrollbar-width:thin}
 figure a{display:block}
 .table-scroll:focus-visible,.math-display:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.aux-example th,.aux-example td{white-space:normal;text-align:left}
-@media(max-width:760px){.aux-example th,.aux-example td{padding:8px 6px}}
+:is(.aux-example,.business-scenarios) :is(th,td){white-space:normal;text-align:left}
+@media(max-width:760px){:is(.aux-example,.business-scenarios) :is(th,td){padding:8px 6px}}
 @media print{
   .editor-note{break-inside:avoid}
   .table-scroll{break-inside:auto}
@@ -113,7 +113,8 @@ tbody tr:nth-child(even) {background: #e3ede0}
 <a class="toc-level-2" href="#section-15">6 · 优势与局限</a>
 <a class="toc-level-3" href="#section-16">优势</a>
 <a class="toc-level-3" href="#section-17">局限</a>
-<a class="toc-level-2" href="#section-18">7 · 已执行的最小复核</a>
+<a class="toc-level-2" href="#industrial-value">7 · 工业落地价值</a>
+<a class="toc-level-2" href="#section-18">8 · 已执行的最小复核</a>
     </nav>
   </aside>
   <main>
@@ -164,7 +165,10 @@ tbody tr:nth-child(even) {background: #e3ede0}
   </tbody>
 </table>
 </div>
-<p><strong>80/90 决定负记录相对正记录该占多大份量。</strong>在线训练时还不知道哪 10 条负记录以后会付款，但根据历史，同类负记录中约有 80/90 最终为真。因此 90 条负记录的贡献先折算成 80 条。两边共同乘的 1.1 则来自补发后的记录数与原始点击数之比，即 110/100。最终加权正例占比为 <strong>22/(22 + 88) = 20%</strong>，正好回到这个算例的真实点击转化率。 <a href="Capturing%20Delayed%20Feedback%20in%20Conversion%20Rate%20Prediction%20via%20Elapsed-Time%20Sampling.html#section-10">译文式（6）至（17）</a></p>
+<p><strong>为什么只有负记录要乘 80/90？</strong> 90 条负记录里，有 10 条来自后来转化的点击。训练时还不知道具体是哪 10 条，就用辅助模型估计这类负记录最终为真的比例。这个算例中，每条负记录乘 80/90，合起来的贡献相当于 80 条真负记录。20 条正记录都有真实转化，所以它们在这一步保持原有份量。</p>
+<p><strong>已经回到 20 比 80，为什么两边还要乘 1.1？</strong> 主模型对 110 条训练记录的加权损失取平均，而理想目标是对 100 次原始点击的损失取平均。把正负两边的份量都乘 110/100 = 1.1，再除以 110，就能对齐按 100 次点击取平均的口径。</p>
+<div aria-label="加权后正负记录的平均损失系数" class="math-display" role="region" tabindex="0"><div class="equation-row"><div class="equation-body" data-tex="\frac{22}{110}=\frac{20}{100},\qquad \frac{88}{110}=\frac{80}{100}.">\frac{22}{110}=\frac{20}{100},\qquad \frac{88}{110}=\frac{80}{100}.</div></div></div>
+<p>表里的 22 和 88 是损失的加权份量，实际仍有 20 条正记录和 90 条负记录。只看这组点击的正负比例，公共因子 1.1 会约掉。负例额外乘的 80/90 把比例从 20 比 90 拉回 20 比 80，加权后的正例占比就是 20%。 <a href="Capturing%20Delayed%20Feedback%20in%20Conversion%20Rate%20Prediction%20via%20Elapsed-Time%20Sampling.html#section-10">译文式（6）至（17）</a></p>
 <p>再看 10:00 的那次点击。它在流式训练中先于 <strong>10:15</strong> 贡献一次加权负损失，再于 <strong>10:40</strong> 贡献一次加权正损失。作者的公开实现将权重固定在这一步，只更新 CVR 主模型。线上给新点击预估转化率时，只需主模型的输出。 <a href="https://github.com/ThyrixYang/es_dfm/blob/master/src/loss.py#L78-L98">作者的加权损失实现</a></p>
 <p>等待窗口越短，假负例越多，训练结果越依赖辅助概率的准确性。窗口越长，主模型得到新点击反馈的时间也越晚。 <a href="Capturing%20Delayed%20Feedback%20in%20Conversion%20Rate%20Prediction%20via%20Elapsed-Time%20Sampling.html#section-11">权重估计与偏差分析</a></p>
 <blockquote>
@@ -267,7 +271,22 @@ m=1-\pi+d.</div></div></div>
 <li><strong>实验验证了固定窗口，依赖特征的采样策略缺少直接比较。</strong> 图 2 的最佳点来自单一公共数据集与按小时更新的设置。真正按价格、用户或商品调整等待的收益，论文并未单独报告。</li>
 <li><strong>稳健性与线上证据有特定实验条件。</strong> RQ3 保持预训练模型干净，RQ4 公开的是七天汇总结果。分布变化若同时污染辅助训练流，或业务关注更长期的 CVR、GMV，仍需要对应时段和口径的证据。</li>
 </ol>
-<h2 id="section-18">7 · 已执行的最小复核</h2>
+<h2 id="industrial-value">7 · 工业落地价值</h2>
+<p><strong>对小时级更新、且付款或激活明显晚于点击的广告和电商系统，ES-DFM 有实际价值。</strong> 它让模型更早用上新流量，同时减轻把「还没转化」当成「不会转化」造成的偏差。</p>
+<p>拿大促举例。活动刚开始时，点击先涨，付款还没跟上。如果直接用这些未付款的点击当负例训练，模型可能低估这批流量的转化率。出价若依赖预估 CVR，就可能随之降低。ES-DFM 让新点击尽早参与训练，用从历史数据学到的真负概率给负记录加权，等付款到了再补发正例。</p>
+<p>作者在自有系统的 <strong>7 天线上 A/B 测试</strong>中报告，相比最佳基线，<strong>AUC 提升 0.3%、CVR 提升 0.7%、GMV 提升 1.8%</strong>。其他业务的收益取决于现有基线、转化延迟和辅助模型的准确度。 <a href="https://cdn.aaai.org/ojs/16587/16587-13-20081-1-2-20210518.pdf#page=7">论文线上实验 RQ4</a></p>
+<div class="table-scroll" role="region" aria-label="ES-DFM 的适用业务场景" tabindex="0">
+<table class="business-scenarios" aria-label="业务条件与落地价值">
+  <thead><tr><th scope="col">业务条件</th><th scope="col">落地价值</th></tr></thead>
+  <tbody>
+    <tr><td>模型小时级更新，大促或新流量变化快，首次打标签时还有不少转化没到</td><td><strong>值得优先验证。</strong> 新数据用得早，假负例纠偏也有空间。</td></tr>
+    <tr><td>模型按天更新，到训练时绝大多数转化已回传</td><td><strong>优先级较低。</strong> 提前用数据的收益有限，仍要维护补发流程和辅助模型。</td></tr>
+    <tr><td>转化很晚，大促或不同品类之间的付款节奏变化很大</td><td><strong>收益依赖权重的准确度。</strong> 历史学到的真负比例失准后，主模型的预估仍会偏。</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>落地前先看首次打标签时的转化回传比例。</strong> 用已过归因期的日志统计，在当前首次打标签的时点，最终会发生的转化已经回传了多少。论文的 Criteo 实验在约 15 分钟时表现最好，当时能看到约 35% 的最终转化。如果当前业务也有较多转化尚未回传，且模型需要快速跟进新流量，可以先按时间回放与现有方案比较，再用线上 CPA 或 GMV 验证业务收益。 <a href="https://cdn.aaai.org/ojs/16587/16587-13-20081-1-2-20210518.pdf#page=7">论文等待窗口实验 RQ2</a></p>
+<h2 id="section-18">8 · 已执行的最小复核</h2>
 <p>以「100 次点击、20 次转化、12 次超过等待窗口」为输入，先重建一条点击对应的首次记录与正例补发，再按式（13）–（16）计算权重。期望检查是 112 条训练记录的加权类别质量恰好回到真实的 0.20 和 0.80。随后把真负估计改为 0.80 或 0.94，检查式（18）的偏差方向。</p>
 <p>本次用 Python 精确分数执行了上述算例，并以固定种子抽取 1,000 组合法的真实 CVR 和延迟正例概率，检查两类加权质量、权重范围、<span class="inline-math" data-tex="\widehat d">\widehat d</span> 在分组最优点消去以及真负概率误差公式。检查均通过。实验表格与原 PDF 逐项对照，另外用表 2 的展示值核算了淘宝 AUC 和 NLL 的 Oracle 差距比例。验证覆盖公式和样本计数，论文的完整 Criteo 训练与淘宝线上 A/B 属于独立实验。</p>
 <p>读到结论时，可把 ES-DFM 记为三个连在一起的动作：<strong>在一个可调时点提交首条训练记录，给迟到转化补发正例，再用成熟历史估计的权重修正训练记录。</strong> 等待越短，模型越早得到新点击，权重网络承担的假负纠偏也越多。</p>
